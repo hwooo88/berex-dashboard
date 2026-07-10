@@ -17,362 +17,344 @@
 }
 html,body{font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--cw-text);background:var(--cw-gray1);min-height:100vh;font-size:15px}
 
-/* ── 로그인 화면 ── */
-#login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--cw-navy2)}
-.login-box{background:#fff;border-radius:12px;padding:40px 44px;width:400px;max-width:90vw;box-shadow:0 12px 40px rgba(0,0,0,0.25)}
-.login-logo{text-align:center;margin-bottom:28px}
-.login-logo-text{font-size:22px;font-weight:800;color:var(--cw-navy);letter-spacing:1px}
-.login-logo-sub{font-size:13px;color:var(--cw-gray3);margin-top:4px}
-.login-label{font-size:13px;font-weight:700;color:var(--cw-text2);display:block;margin-bottom:6px;letter-spacing:0.3px}
-.login-input{width:100%;font-size:15px;padding:10px 13px;border:1px solid var(--cw-border);border-radius:5px;color:var(--cw-text);margin-bottom:14px}
-.login-input:focus{outline:none;border-color:var(--cw-blue)}
-.login-btn{width:100%;background:var(--cw-navy);color:#fff;border:none;padding:12px;border-radius:5px;font-size:15px;font-weight:700;cursor:pointer;margin-top:4px;letter-spacing:0.3px}
-.login-btn:hover{background:var(--cw-blue)}
-.login-btn:disabled{opacity:0.6;cursor:not-allowed}
-.login-err{font-size:13px;color:var(--cw-red);margin-top:10px;text-align:center;min-height:20px}
-.login-divider{border:none;border-top:1px solid var(--cw-gray2);margin:20px 0}
-.google-btn{width:100%;background:#fff;color:var(--cw-text);border:1px solid var(--cw-border);padding:11px;border-radius:5px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
-.google-btn:hover{background:var(--cw-gray1)}
-.google-icon{width:20px;height:20px}
-
-/* ── 앱 전체 ── */
-#app{display:none}
-.topbar{background:var(--cw-navy2);padding:0 1.75rem;display:flex;align-items:center;justify-content:space-between;height:64px}
-.topbar-logo{display:flex;align-items:center;gap:12px}
-.logo-text{font-size:19px;font-weight:800;color:#fff;letter-spacing:1px}
-.logo-sep{width:1px;height:20px;background:rgba(255,255,255,0.3);margin:0 12px}
-.logo-sub{font-size:14px;color:rgba(255,255,255,0.55)}
-.topbar-right{display:flex;align-items:center;gap:12px}
-.user-chip{font-size:12px;color:rgba(255,255,255,0.7);background:rgba(255,255,255,0.1);padding:5px 12px;border-radius:20px}
-.week-badge{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:5px;padding:5px 13px;font-size:13px;color:rgba(255,255,255,0.85);font-weight:500}
-.logout-btn{font-size:12px;color:rgba(255,255,255,0.6);background:none;border:1px solid rgba(255,255,255,0.2);padding:5px 12px;border-radius:4px;cursor:pointer}
-.logout-btn:hover{color:#fff;border-color:rgba(255,255,255,0.5)}
+/* ── 상단 바 ── */
+.topbar{background:var(--cw-navy2);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+.topbar-logo{display:flex;align-items:center;gap:10px}
+.logo-text{font-size:18px;font-weight:800;color:#fff;letter-spacing:1px}
+.logo-sep{width:1px;height:18px;background:rgba(255,255,255,0.3);margin:0 10px}
+.logo-sub{font-size:13px;color:rgba(255,255,255,0.55)}
+.topbar-right{display:flex;align-items:center;gap:10px}
 .sync-dot{width:8px;height:8px;border-radius:50%;background:#6ee7b7;flex-shrink:0}
 .sync-dot.syncing{background:#facc15;animation:pulse .8s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-.nav-bar{background:var(--cw-navy);padding:0 1.75rem;display:flex;gap:0}
-.nav-btn{padding:13px 24px;font-size:15px;font-weight:700;border:none;background:none;cursor:pointer;color:rgba(255,255,255,0.6);border-bottom:3px solid transparent;margin-bottom:-1px;transition:all .15s;letter-spacing:0.3px}
+.week-badge{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:4px;padding:4px 12px;font-size:13px;color:rgba(255,255,255,0.85);font-weight:500}
+.nav-bar{background:var(--cw-navy);padding:0 1.5rem;display:flex}
+.nav-btn{padding:12px 22px;font-size:14px;font-weight:700;border:none;background:none;cursor:pointer;color:rgba(255,255,255,0.6);border-bottom:3px solid transparent;margin-bottom:-1px;transition:all .15s}
 .nav-btn.active{color:#fff;border-bottom-color:var(--cw-accent)}
 .nav-btn:hover:not(.active){color:#fff}
-.content{padding:1.75rem 2rem}
+.content{padding:1.5rem}
 .page{display:none}.page.active{display:block}
 .detail-page{display:none}.detail-page.active{display:block}
 
-/* 토스트 */
-.toast{position:fixed;bottom:24px;right:24px;background:var(--cw-navy);color:#fff;font-size:13px;font-weight:700;padding:12px 20px;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.2);z-index:9999;opacity:0;transform:translateY(10px);transition:all .25s;pointer-events:none}
+/* ── 토스트 ── */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--cw-navy);color:#fff;font-size:13px;font-weight:700;padding:11px 18px;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.2);z-index:9999;opacity:0;transform:translateY(10px);transition:all .25s;pointer-events:none}
 .toast.show{opacity:1;transform:translateY(0)}
 
-/* 필터 */
-.filter-row{display:flex;gap:8px;margin-bottom:1.5rem;align-items:center;flex-wrap:wrap}
-.filter-btn{padding:8px 20px;font-size:14px;font-weight:700;border:1px solid var(--cw-border);border-radius:4px;background:#fff;cursor:pointer;color:var(--cw-text2);transition:all .15s}
-.filter-btn.active{background:var(--cw-navy);color:#fff;border-color:var(--cw-navy)}
-.filter-btn:hover:not(.active){background:var(--cw-blue-light);border-color:var(--cw-blue)}
+/* ── 메인 요약 카드 ── */
+.summary-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-bottom:1.25rem}
+.sum-card{background:#fff;border:1px solid var(--cw-border);border-radius:8px;padding:14px 18px}
+.sum-label{font-size:12px;font-weight:700;color:var(--cw-gray3);margin-bottom:4px;letter-spacing:0.5px}
+.sum-val{font-size:28px;font-weight:800;color:var(--cw-text)}
 
-/* 섹션 */
-.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.section-title{font-size:15px;font-weight:800;color:var(--cw-navy);display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:0.8px}
-.section-title::before{content:'';width:4px;height:18px;background:var(--cw-blue);border-radius:2px}
-.count-pill{font-size:13px;padding:3px 11px;border-radius:20px;font-weight:700}
-.dev-pill{background:var(--cw-blue-light);color:var(--cw-navy)}
-.ops-pill{background:var(--cw-green-bg);color:var(--cw-green)}
-.done-pill{background:#ede8ff;color:#3d1fa3}
-
-/* 카드 */
-.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;margin-bottom:2rem}
-.proj-card{background:#fff;border:1px solid var(--cw-border);border-radius:8px;overflow:hidden;cursor:pointer;transition:all .15s}
-.proj-card:hover{border-color:var(--cw-blue);box-shadow:0 2px 10px rgba(0,48,135,0.12)}
-.card-type-bar{height:4px}.type-dev .card-type-bar{background:var(--cw-navy)}.type-ops .card-type-bar{background:var(--cw-green)}.type-done .card-type-bar{background:#7c5cbf}
-.card-header{padding:18px 20px 10px;display:flex;gap:14px;align-items:flex-start}
-.proj-emoji{width:54px;height:54px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;background:var(--cw-gray1);border:1px solid var(--cw-gray2)}
-.card-meta{flex:1;min-width:0}
-.proj-name{font-size:17px;font-weight:800;color:var(--cw-text);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dept-row{display:flex;gap:5px;flex-wrap:wrap}
-.dept-tag{font-size:12px;padding:3px 9px;border-radius:4px;font-weight:700}
-.tag-dev{background:var(--cw-blue-light);color:var(--cw-navy)}.tag-plan{background:#ede8ff;color:#3d1fa3}.tag-design{background:#fff0e6;color:#a03800}
-.tag-quality{background:var(--cw-quality-bg);color:var(--cw-quality)}.tag-rely{background:var(--cw-rely-bg);color:var(--cw-rely)}
-.type-badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:4px;letter-spacing:0.3px;flex-shrink:0}
-.tb-dev{background:var(--cw-blue-light);color:var(--cw-navy)}.tb-ops{background:var(--cw-green-bg);color:var(--cw-green)}.tb-done{background:#ede8ff;color:#3d1fa3}
-.status-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:3px 10px;border-radius:4px;letter-spacing:0.3px}
-.s-ok{background:var(--cw-green-bg);color:var(--cw-green)}.s-delay{background:var(--cw-red-bg);color:var(--cw-red)}.s-warn{background:var(--cw-amber-bg);color:var(--cw-amber)}.s-ops{background:var(--cw-green-bg);color:var(--cw-green)}.s-done{background:#ede8ff;color:#3d1fa3}
-.card-body{padding:0 20px 18px}
-.info-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.info-box{background:var(--cw-gray1);border-radius:5px;padding:10px 14px;border:1px solid var(--cw-gray2)}
-.info-label{font-size:12px;color:var(--cw-gray3);margin-bottom:3px;font-weight:700;letter-spacing:0.3px}
-.info-val{font-size:16px;font-weight:700;color:var(--cw-text)}
-.tl-label{font-size:12px;color:var(--cw-gray3);margin-bottom:6px;font-weight:700;letter-spacing:0.3px}
-.tl-track{display:flex;gap:3px}
-.tl-seg{flex:1;height:8px;border-radius:2px}
-.seg-done{background:var(--cw-green)}.seg-late{background:var(--cw-red)}.seg-pending{background:var(--cw-gray2)}
-.add-card-btn{background:#fff;border:2px dashed var(--cw-blue-mid);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;min-height:200px;color:var(--cw-gray3);transition:all .15s;padding:1.2rem}
-.add-card-btn:hover{border-color:var(--cw-blue);color:var(--cw-blue);background:var(--cw-blue-light)}
-.add-card-btn span{font-size:15px;font-weight:700}
-
-/* 등급 뱃지 */
-.grade-badge{font-size:12px;font-weight:800;padding:3px 11px;border-radius:4px;letter-spacing:0.5px;flex-shrink:0}
-.grade-S{background:var(--cw-gold-bg);color:var(--cw-gold)}.grade-A{background:var(--cw-green-bg);color:var(--cw-green)}
-.grade-B{background:var(--cw-blue-light);color:var(--cw-navy)}.grade-C{background:var(--cw-amber-bg);color:var(--cw-amber)}.grade-D{background:var(--cw-red-bg);color:var(--cw-red)}
-
-/* 요약 */
-.summary-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:1.5rem}
-.sum-card{background:#fff;border:1px solid var(--cw-border);border-radius:8px;padding:16px 20px}
-.sum-label{font-size:13px;font-weight:700;color:var(--cw-gray3);margin-bottom:6px;letter-spacing:0.5px}
-.sum-val{font-size:30px;font-weight:800;color:var(--cw-text)}
-.sum-tbl-wrap{background:#fff;border:1px solid var(--cw-border);border-radius:8px;overflow:auto;margin-bottom:1.5rem}
-.sum-tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:780px}
-.sum-tbl th{background:var(--cw-navy);color:#fff;font-size:13px;font-weight:700;padding:12px 14px;text-align:left;letter-spacing:0.5px;white-space:nowrap}
-.sum-tbl td{padding:14px 14px;border-bottom:1px solid var(--cw-gray2);vertical-align:middle}
+/* ── 메인 프로젝트 현황표 ── */
+.sum-tbl-wrap{background:#fff;border:1px solid var(--cw-border);border-radius:8px;overflow:auto;margin-bottom:1.25rem}
+.sum-tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:700px}
+.sum-tbl th{background:var(--cw-navy);color:#fff;font-size:12px;font-weight:700;padding:11px 14px;text-align:left;letter-spacing:0.5px;white-space:nowrap}
+.sum-tbl td{padding:14px;border-bottom:1px solid var(--cw-gray2);vertical-align:middle}
 .sum-tbl tr:hover td{background:var(--cw-blue-light)}
 .sum-tbl tr:last-child td{border-bottom:none}
-.proj-link{color:var(--cw-blue);cursor:pointer;font-weight:700;font-size:15px}
+.proj-link{color:var(--cw-blue);cursor:pointer;font-weight:700;font-size:14px}
 .proj-link:hover{text-decoration:underline}
-.stage-tag{font-size:12px;padding:3px 9px;border-radius:4px;background:var(--cw-blue-light);color:var(--cw-navy);font-weight:600;white-space:nowrap}
-.prog-bar{width:80px;height:7px;background:var(--cw-gray2);border-radius:3px;overflow:hidden}
-.prog-fill{height:100%;border-radius:3px;background:var(--cw-green)}
 
-/* 주간 보고 섹션 */
-.weekly-report-section,.weekly-issue-section{background:#fff;border:1px solid var(--cw-border);border-radius:8px;overflow:hidden;margin-bottom:16px}
-.wr-hdr,.wi-hdr{background:var(--cw-navy);padding:13px 20px;display:flex;align-items:center;justify-content:space-between}
-.wr-hdr-title,.wi-hdr-title{font-size:15px;font-weight:700;color:#fff;letter-spacing:0.5px;display:flex;align-items:center;gap:9px}
-.wr-hdr-meta,.wi-hdr-week{font-size:13px;color:rgba(255,255,255,0.55)}
-.wi-hdr-badge{background:var(--cw-red);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px}
+/* 진척 바 (단계명 포함) */
+.progress-wrap{min-width:220px}
+.stage-segments{display:flex;gap:2px;margin-bottom:5px}
+.stage-seg{flex:1;height:10px;border-radius:2px;position:relative;cursor:default}
+.seg-done{background:var(--cw-green)}.seg-late{background:var(--cw-red)}.seg-current{background:var(--cw-accent)}.seg-pending{background:var(--cw-gray2)}
+.stage-label-row{display:flex;justify-content:space-between;align-items:center}
+.current-stage-name{font-size:12px;font-weight:700;color:var(--cw-navy)}
+.stage-count{font-size:11px;color:var(--cw-gray3)}
+
+/* 성과 뱃지 */
+.status-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:3px 9px;border-radius:4px;letter-spacing:0.3px;white-space:nowrap}
+.s-ok{background:var(--cw-green-bg);color:var(--cw-green)}.s-delay{background:var(--cw-red-bg);color:var(--cw-red)}.s-warn{background:var(--cw-amber-bg);color:var(--cw-amber)}.s-ops{background:var(--cw-green-bg);color:var(--cw-green)}.s-done{background:#ede8ff;color:#3d1fa3}
+
+/* ── 주요 보고 섹션 ── */
+.weekly-report-section,.weekly-issue-section{background:#fff;border:1px solid var(--cw-border);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.wr-hdr,.wi-hdr{background:var(--cw-navy);padding:11px 18px;display:flex;align-items:center;justify-content:space-between}
+.wr-hdr-title,.wi-hdr-title{font-size:14px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
+.wr-hdr-meta,.wi-hdr-week{font-size:12px;color:rgba(255,255,255,0.55)}
+.wi-hdr-badge{background:var(--cw-red);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px}
 .wr-row,.wi-row{display:flex;align-items:flex-start;border-bottom:1px solid var(--cw-gray2);cursor:pointer;transition:background .1s}
 .wr-row:last-child,.wi-row:last-child{border-bottom:none}
 .wr-row:hover,.wi-row:hover{background:var(--cw-blue-light)}
-.wr-proj,.wi-proj{width:170px;flex-shrink:0;padding:14px 16px;border-right:1px solid var(--cw-gray2);display:flex;align-items:center;gap:8px}
-.wr-proj-emoji,.wi-proj-emoji{font-size:20px}
-.wr-proj-name,.wi-proj-name{font-size:15px;font-weight:700;color:var(--cw-navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wr-content,.wi-content{flex:1;padding:14px 18px;min-width:0}
-.wr-week-tag{font-size:12px;font-weight:700;color:var(--cw-gray3);margin-bottom:4px}
-.wr-text{font-size:14px;color:var(--cw-text2);line-height:1.65}
-.wr-empty-text{font-size:14px;color:var(--cw-gray3);font-style:italic}
-.wi-issue-title{font-size:15px;font-weight:700;color:var(--cw-text);margin-bottom:4px}
-.wi-issue-body{font-size:13px;color:var(--cw-text2);line-height:1.55}
-.wi-right{padding:14px 16px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.wi-date{font-size:12px;color:var(--cw-gray3)}
-.wi-empty{padding:2.5rem;text-align:center;color:var(--cw-gray3);font-size:14px}
-.p-high{background:var(--cw-red-bg);color:var(--cw-red);font-size:12px;padding:3px 9px;border-radius:4px;font-weight:700}
-.p-mid{background:var(--cw-amber-bg);color:var(--cw-amber);font-size:12px;padding:3px 9px;border-radius:4px;font-weight:700}
-.p-low{background:var(--cw-green-bg);color:var(--cw-green);font-size:12px;padding:3px 9px;border-radius:4px;font-weight:700}
+.wr-proj,.wi-proj{width:160px;flex-shrink:0;padding:12px 14px;border-right:1px solid var(--cw-gray2);display:flex;align-items:center;gap:7px}
+.wr-proj-emoji,.wi-proj-emoji{font-size:18px}
+.wr-proj-name,.wi-proj-name{font-size:14px;font-weight:700;color:var(--cw-navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wr-content,.wi-content{flex:1;padding:12px 16px;min-width:0}
+.wr-week-tag{font-size:11px;font-weight:700;color:var(--cw-gray3);margin-bottom:3px}
+.wr-text{font-size:13px;color:var(--cw-text2);line-height:1.6}
+.wr-empty-text{font-size:13px;color:var(--cw-gray3);font-style:italic}
+.wi-issue-title{font-size:14px;font-weight:700;color:var(--cw-text);margin-bottom:3px}
+.wi-issue-body{font-size:12px;color:var(--cw-text2);line-height:1.5}
+.wi-right{padding:12px 14px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.wi-date{font-size:11px;color:var(--cw-gray3)}
+.wi-empty{padding:2rem;text-align:center;color:var(--cw-gray3);font-size:13px}
+.p-high{background:var(--cw-red-bg);color:var(--cw-red);font-size:11px;padding:2px 8px;border-radius:4px;font-weight:700}
+.p-mid{background:var(--cw-amber-bg);color:var(--cw-amber);font-size:11px;padding:2px 8px;border-radius:4px;font-weight:700}
+.p-low{background:var(--cw-green-bg);color:var(--cw-green);font-size:11px;padding:2px 8px;border-radius:4px;font-weight:700}
 
-/* 상세 */
-.back-btn{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--cw-text2);cursor:pointer;margin-bottom:1.25rem;border:none;background:none;padding:0}
+/* ── 프로젝트 카드 ── */
+.filter-row{display:flex;gap:7px;margin-bottom:1.25rem;flex-wrap:wrap}
+.filter-btn{padding:7px 18px;font-size:13px;font-weight:700;border:1px solid var(--cw-border);border-radius:4px;background:#fff;cursor:pointer;color:var(--cw-text2);transition:all .15s}
+.filter-btn.active{background:var(--cw-navy);color:#fff;border-color:var(--cw-navy)}
+.filter-btn:hover:not(.active){background:var(--cw-blue-light);border-color:var(--cw-blue)}
+.section-head{display:flex;align-items:center;margin-bottom:12px}
+.section-title{font-size:14px;font-weight:800;color:var(--cw-navy);display:flex;align-items:center;gap:7px;text-transform:uppercase;letter-spacing:0.8px}
+.section-title::before{content:'';width:4px;height:16px;background:var(--cw-blue);border-radius:2px}
+.count-pill{font-size:12px;padding:2px 9px;border-radius:20px;font-weight:700}
+.dev-pill{background:var(--cw-blue-light);color:var(--cw-navy)}.ops-pill{background:var(--cw-green-bg);color:var(--cw-green)}.done-pill{background:#ede8ff;color:#3d1fa3}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-bottom:1.75rem}
+.proj-card{background:#fff;border:1px solid var(--cw-border);border-radius:8px;overflow:hidden;cursor:pointer;transition:all .15s}
+.proj-card:hover{border-color:var(--cw-blue);box-shadow:0 2px 10px rgba(0,48,135,0.1)}
+.card-type-bar{height:4px}.type-dev .card-type-bar{background:var(--cw-navy)}.type-ops .card-type-bar{background:var(--cw-green)}.type-done .card-type-bar{background:#7c5cbf}
+.card-header{padding:16px 18px 10px;display:flex;gap:12px;align-items:flex-start}
+.proj-emoji{width:50px;height:50px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;background:var(--cw-gray1);border:1px solid var(--cw-gray2)}
+.card-meta{flex:1;min-width:0}
+.proj-name{font-size:16px;font-weight:800;color:var(--cw-text);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dept-row{display:flex;gap:4px;flex-wrap:wrap}
+.dept-tag{font-size:11px;padding:2px 7px;border-radius:3px;font-weight:700}
+.tag-dev{background:var(--cw-blue-light);color:var(--cw-navy)}.tag-plan{background:#ede8ff;color:#3d1fa3}.tag-design{background:#fff0e6;color:#a03800}
+.tag-quality{background:var(--cw-quality-bg);color:var(--cw-quality)}.tag-rely{background:var(--cw-rely-bg);color:var(--cw-rely)}
+.tag-purchase{background:#e8f5e9;color:#2e7d32}.tag-cert{background:#f3e5f5;color:#6a1b9a}
+.type-badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:3px;letter-spacing:0.3px;flex-shrink:0}
+.tb-dev{background:var(--cw-blue-light);color:var(--cw-navy)}.tb-ops{background:var(--cw-green-bg);color:var(--cw-green)}.tb-done{background:#ede8ff;color:#3d1fa3}
+.grade-badge{font-size:11px;font-weight:800;padding:2px 9px;border-radius:3px;letter-spacing:0.5px;flex-shrink:0}
+.grade-S{background:var(--cw-gold-bg);color:var(--cw-gold)}.grade-A{background:var(--cw-green-bg);color:var(--cw-green)}.grade-B{background:var(--cw-blue-light);color:var(--cw-navy)}.grade-C{background:var(--cw-amber-bg);color:var(--cw-amber)}.grade-D{background:var(--cw-red-bg);color:var(--cw-red)}
+.card-body{padding:0 18px 16px}
+.card-info-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.info-box{background:var(--cw-gray1);border-radius:4px;padding:8px 12px;border:1px solid var(--cw-gray2)}
+.info-label{font-size:11px;color:var(--cw-gray3);margin-bottom:2px;font-weight:700;letter-spacing:0.3px}
+.info-val{font-size:14px;font-weight:700;color:var(--cw-text)}
+/* 카드 내 진척바 */
+.card-progress{margin-top:2px}
+.card-stage-segs{display:flex;gap:2px;margin-bottom:4px}
+.card-seg{flex:1;height:8px;border-radius:2px}
+.card-seg.done{background:var(--cw-green)}.card-seg.late{background:var(--cw-red)}.card-seg.current{background:var(--cw-accent)}.card-seg.pending{background:var(--cw-gray2)}
+.card-stage-info{display:flex;justify-content:space-between;align-items:center}
+.card-cur-stage{font-size:12px;font-weight:700;color:var(--cw-navy)}
+.card-stage-cnt{font-size:11px;color:var(--cw-gray3)}
+
+/* 구글 드라이브 링크 */
+.drive-link{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--cw-blue);font-weight:700;text-decoration:none;padding:4px 10px;border:1px solid var(--cw-blue-mid);border-radius:4px;background:var(--cw-blue-light);margin-top:8px}
+.drive-link:hover{background:var(--cw-blue);color:#fff}
+
+.add-card-btn{background:#fff;border:2px dashed var(--cw-blue-mid);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;min-height:180px;color:var(--cw-gray3);transition:all .15s;padding:1rem}
+.add-card-btn:hover{border-color:var(--cw-blue);color:var(--cw-blue);background:var(--cw-blue-light)}
+.add-card-btn span{font-size:14px;font-weight:700}
+
+/* ── 상세 페이지 ── */
+.back-btn{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--cw-text2);cursor:pointer;margin-bottom:1rem;border:none;background:none;padding:0}
 .back-btn:hover{color:var(--cw-navy)}
-.detail-header-card{background:#fff;border:1px solid var(--cw-border);border-radius:8px;padding:22px 26px;margin-bottom:1.25rem}
-.detail-title-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-.detail-emoji-big{font-size:36px}
-.detail-name-text{font-size:24px;font-weight:800;color:var(--cw-navy)}
-.detail-info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.detail-info-item{background:var(--cw-gray1);border-radius:5px;padding:11px 15px;border:1px solid var(--cw-gray2)}
-.dii-label{font-size:12px;color:var(--cw-gray3);font-weight:700;letter-spacing:0.3px;margin-bottom:3px}
-.dii-val{font-size:16px;font-weight:700;color:var(--cw-text)}
-.dii-input{font-size:16px;font-weight:700;color:var(--cw-text);width:100%;border:1px solid var(--cw-blue);border-radius:4px;padding:3px 7px;background:#fff}
+.detail-header-card{background:#fff;border:1px solid var(--cw-border);border-radius:8px;padding:20px 24px;margin-bottom:1rem}
+.detail-title-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.detail-emoji-big{font-size:32px}
+.detail-name-text{font-size:22px;font-weight:800;color:var(--cw-navy)}
+.detail-info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.detail-info-item{background:var(--cw-gray1);border-radius:5px;padding:10px 14px;border:1px solid var(--cw-gray2)}
+.dii-label{font-size:11px;color:var(--cw-gray3);font-weight:700;letter-spacing:0.3px;margin-bottom:3px}
+.dii-val{font-size:15px;font-weight:700;color:var(--cw-text)}
+.dii-input{font-size:15px;font-weight:700;color:var(--cw-text);width:100%;border:1px solid var(--cw-blue);border-radius:4px;padding:3px 7px;background:#fff}
 .dii-input:focus{outline:none}
+.drive-input-wrap{display:flex;gap:7px;align-items:center}
+.drive-input-wrap input{flex:1;font-size:13px;padding:6px 10px;border:1px solid var(--cw-border);border-radius:4px;color:var(--cw-text)}
+.drive-input-wrap input:focus{outline:none;border-color:var(--cw-blue)}
+.drive-open-btn{font-size:12px;padding:6px 12px;background:var(--cw-blue);color:#fff;border:none;border-radius:4px;cursor:pointer;white-space:nowrap;font-weight:700}
+.drive-open-btn:hover{background:var(--cw-navy)}
 
-/* 탭 */
+/* ── 탭 ── */
 .dtabs{display:flex;background:#fff;border:1px solid var(--cw-border);border-radius:8px 8px 0 0;border-bottom:none}
-.dtab{padding:13px 22px;font-size:15px;font-weight:700;border:none;background:none;cursor:pointer;color:var(--cw-gray3);border-bottom:3px solid transparent;letter-spacing:0.3px;transition:all .15s}
+.dtab{padding:11px 20px;font-size:14px;font-weight:700;border:none;background:none;cursor:pointer;color:var(--cw-gray3);border-bottom:3px solid transparent;letter-spacing:0.3px;transition:all .15s}
 .dtab.active{color:var(--cw-navy);border-bottom-color:var(--cw-navy);background:var(--cw-blue-light)}
 .dtab:hover:not(.active){color:var(--cw-text);background:var(--cw-gray1)}
-.dtab-panel{display:none;background:#fff;border:1px solid var(--cw-border);border-radius:0 0 8px 8px;padding:22px}
+.dtab-panel{display:none;background:#fff;border:1px solid var(--cw-border);border-radius:0 0 8px 8px;padding:20px}
 .dtab-panel.active{display:block}
 
-/* 담당 부서 */
-.dept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
-.dm-card{background:var(--cw-gray1);border-radius:8px;padding:16px;border:1px solid var(--cw-gray2)}
-.dm-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--cw-gray2)}
-.dm-member{display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:8px 10px;border-radius:5px;background:#fff;border:1px solid var(--cw-gray2)}
-.dm-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0}
+/* ── 담당 부서 ── */
+.dept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.dm-card{background:var(--cw-gray1);border-radius:8px;padding:14px;border:1px solid var(--cw-gray2)}
+.dm-head{display:flex;align-items:center;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--cw-gray2)}
+.dm-member{display:flex;align-items:center;gap:9px;margin-bottom:7px;padding:7px 9px;border-radius:5px;background:#fff;border:1px solid var(--cw-gray2)}
+.dm-avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
 .av-dev{background:var(--cw-blue-light);color:var(--cw-navy)}.av-plan{background:#ede8ff;color:#3d1fa3}.av-design{background:#fff0e6;color:#a03800}
 .av-quality{background:var(--cw-quality-bg);color:var(--cw-quality)}.av-rely{background:var(--cw-rely-bg);color:var(--cw-rely)}
+.av-purchase{background:#e8f5e9;color:#2e7d32}.av-cert{background:#f3e5f5;color:#6a1b9a}
 .dm-info{flex:1;min-width:0}
-.dm-name-text{font-size:15px;font-weight:700;color:var(--cw-text)}
-.dm-role-text{font-size:12px;color:var(--cw-gray3)}
-.dm-actions{display:flex;gap:4px}
-.dm-icon-btn{background:none;border:none;cursor:pointer;color:var(--cw-gray3);padding:3px;font-size:15px}
+.dm-name-text{font-size:14px;font-weight:700;color:var(--cw-text)}
+.dm-role-text{font-size:11px;color:var(--cw-gray3)}
+.dm-actions{display:flex;gap:2px;margin-left:auto}
+.dm-icon-btn{background:none;border:none;cursor:pointer;color:var(--cw-gray3);padding:2px;font-size:13px}
 .dm-icon-btn:hover{color:var(--cw-navy)}
-.dm-edit-form{background:#fff;border:1px solid var(--cw-blue-mid);border-radius:5px;padding:10px;margin-bottom:8px;display:none}
+.dm-edit-form{background:#fff;border:1px solid var(--cw-blue-mid);border-radius:5px;padding:9px;margin-bottom:7px;display:none}
 .dm-edit-form.open{display:block}
-.dm-edit-form input{width:100%;margin-bottom:7px;font-size:14px;padding:6px 9px;border:1px solid var(--cw-border);border-radius:4px;color:var(--cw-text)}
+.dm-edit-form input{width:100%;margin-bottom:6px;font-size:13px;padding:5px 8px;border:1px solid var(--cw-border);border-radius:3px;color:var(--cw-text)}
 .dm-edit-form input:focus{outline:none;border-color:var(--cw-blue)}
-.dm-btn-row{display:flex;gap:6px}
-.dm-sm-btn{font-size:13px;padding:5px 11px;border-radius:4px;cursor:pointer;font-weight:700;border:1px solid var(--cw-border);background:#fff;color:var(--cw-text2)}
+.dm-btn-row{display:flex;gap:5px}
+.dm-sm-btn{font-size:12px;padding:4px 10px;border-radius:3px;cursor:pointer;font-weight:700;border:1px solid var(--cw-border);background:#fff;color:var(--cw-text2)}
 .dm-sm-btn.pri{background:var(--cw-navy);color:#fff;border-color:var(--cw-navy)}
-.dm-add-btn{width:100%;margin-top:8px;font-size:13px;font-weight:700;color:var(--cw-gray3);border:1px dashed var(--cw-gray2);border-radius:4px;background:none;padding:8px;cursor:pointer}
+.dm-add-btn{width:100%;margin-top:7px;font-size:12px;font-weight:700;color:var(--cw-gray3);border:1px dashed var(--cw-gray2);border-radius:3px;background:none;padding:7px;cursor:pointer}
 .dm-add-btn:hover{color:var(--cw-navy);border-color:var(--cw-blue)}
 
-/* 일정 테이블 */
+/* ── 일정 테이블 ── */
 .sched-wrap{overflow-x:auto}
-.sched-tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
-.sched-tbl th{background:var(--cw-navy);color:#fff;font-size:13px;font-weight:700;padding:11px 13px;text-align:left;letter-spacing:0.5px;white-space:nowrap}
-.sched-tbl td{padding:11px 13px;border-bottom:1px solid var(--cw-gray2);vertical-align:middle}
+.sched-tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:600px}
+.sched-tbl th{background:var(--cw-navy);color:#fff;font-size:12px;font-weight:700;padding:10px 12px;text-align:left;letter-spacing:0.5px;white-space:nowrap}
+.sched-tbl td{padding:10px 12px;border-bottom:1px solid var(--cw-gray2);vertical-align:middle}
 .sched-tbl tr:hover td{background:var(--cw-blue-light)}
 .sched-tbl tr:last-child td{border-bottom:none}
-.date-input{font-size:15px;padding:7px 9px;border:1px solid var(--cw-blue-mid);border-radius:4px;color:var(--cw-text);background:#fff;width:155px;cursor:pointer}
+.date-input{font-size:14px;padding:6px 8px;border:1px solid var(--cw-blue-mid);border-radius:4px;color:var(--cw-text);background:#fff;width:145px;cursor:pointer}
 .date-input:focus{outline:none;border-color:var(--cw-blue)}
 .date-input.empty{color:var(--cw-gray3);border-style:dashed}
 
-/* 주간 보고 */
-.weekly-section{background:#fff;border:1px solid var(--cw-border);border-radius:8px;margin-bottom:16px;overflow:hidden}
-.weekly-hdr{background:var(--cw-navy);padding:13px 20px;display:flex;align-items:center;justify-content:space-between}
-.weekly-hdr-title{font-size:15px;font-weight:700;color:#fff}
-.weekly-meta{font-size:13px;color:rgba(255,255,255,0.6)}
-.weekly-body{padding:18px 20px}
-.weekly-textarea{width:100%;font-size:15px;padding:11px 13px;border:1px solid var(--cw-border);border-radius:5px;color:var(--cw-text);resize:vertical;min-height:90px;background:#fff;font-family:inherit}
+/* ── 주간 보고 ── */
+.weekly-section{background:#fff;border:1px solid var(--cw-border);border-radius:8px;margin-bottom:14px;overflow:hidden}
+.weekly-hdr{background:var(--cw-navy);padding:11px 18px;display:flex;align-items:center;justify-content:space-between}
+.weekly-hdr-title{font-size:14px;font-weight:700;color:#fff}
+.weekly-meta{font-size:12px;color:rgba(255,255,255,0.6)}
+.weekly-body{padding:16px 18px}
+.weekly-textarea{width:100%;font-size:14px;padding:10px 12px;border:1px solid var(--cw-border);border-radius:5px;color:var(--cw-text);resize:vertical;min-height:90px;background:#fff;font-family:inherit}
 .weekly-textarea:focus{outline:none;border-color:var(--cw-blue)}
-.weekly-save-btn{font-size:14px;font-weight:700;padding:8px 20px;background:var(--cw-navy);color:#fff;border:none;border-radius:4px;cursor:pointer;margin-top:10px}
+.weekly-save-btn{font-size:13px;font-weight:700;padding:8px 18px;background:var(--cw-navy);color:#fff;border:none;border-radius:4px;cursor:pointer;margin-top:10px}
 .weekly-save-btn:hover{background:var(--cw-blue)}
 .weekly-save-btn:disabled{opacity:0.5;cursor:not-allowed}
-.weekly-saved{display:none;font-size:14px;color:var(--cw-green);font-weight:700;margin-top:10px}
-.history-row{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--cw-gray2)}
+.weekly-saved{display:none;font-size:13px;color:var(--cw-green);font-weight:700;margin-top:10px}
+.history-row{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--cw-gray2)}
 .history-row:last-child{border-bottom:none}
-.hw-label{font-size:12px;font-weight:700;color:var(--cw-gray3);white-space:nowrap;min-width:80px;padding-top:2px}
-.hw-text{font-size:15px;color:var(--cw-text2);line-height:1.65;flex:1;white-space:pre-wrap}
-.hw-del{background:none;border:none;cursor:pointer;color:var(--cw-gray3);font-size:14px;padding:3px 5px;flex-shrink:0}
+.hw-label{font-size:11px;font-weight:700;color:var(--cw-gray3);white-space:nowrap;min-width:72px;padding-top:2px}
+.hw-text{font-size:14px;color:var(--cw-text2);line-height:1.65;flex:1;white-space:pre-wrap}
+.hw-del{background:none;border:none;cursor:pointer;color:var(--cw-gray3);font-size:13px;padding:2px 4px;flex-shrink:0}
 .hw-del:hover{color:var(--cw-red)}
 
-/* 이슈 */
-.issue-card{background:#fff;border:1px solid var(--cw-border);border-radius:8px;padding:16px 18px;margin-bottom:10px}
-.issue-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px}
-.issue-title-text{font-size:16px;font-weight:700;color:var(--cw-text)}
-.issue-date-text{font-size:12px;color:var(--cw-gray3)}
-.issue-body-text{font-size:14px;color:var(--cw-text2);line-height:1.65;margin-bottom:9px}
-.issue-del-btn{background:none;border:none;cursor:pointer;color:var(--cw-gray3);font-size:15px;padding:3px}
+/* ── 이슈 ── */
+.issue-card{background:#fff;border:1px solid var(--cw-border);border-radius:8px;padding:14px 16px;margin-bottom:9px}
+.issue-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.issue-title-text{font-size:15px;font-weight:700;color:var(--cw-text)}
+.issue-date-text{font-size:11px;color:var(--cw-gray3)}
+.issue-body-text{font-size:13px;color:var(--cw-text2);line-height:1.6;margin-bottom:8px}
+.issue-del-btn{background:none;border:none;cursor:pointer;color:var(--cw-gray3);font-size:14px;padding:2px}
 .issue-del-btn:hover{color:var(--cw-red)}
-.add-issue-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:700;border:1px dashed var(--cw-blue-mid);background:none;padding:12px;border-radius:5px;cursor:pointer;color:var(--cw-gray3);margin-top:6px}
+.add-issue-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:700;border:1px dashed var(--cw-blue-mid);background:none;padding:10px;border-radius:5px;cursor:pointer;color:var(--cw-gray3);margin-top:6px}
 .add-issue-btn:hover{background:var(--cw-blue-light);color:var(--cw-navy);border-color:var(--cw-blue)}
-.issue-form-wrap{background:var(--cw-blue-light);border:1px solid var(--cw-blue-mid);border-radius:5px;padding:16px;margin-top:10px;display:none}
+.issue-form-wrap{background:var(--cw-blue-light);border:1px solid var(--cw-blue-mid);border-radius:5px;padding:14px;margin-top:9px;display:none}
 .issue-form-wrap.open{display:block}
-.issue-form-wrap input,.issue-form-wrap textarea,.issue-form-wrap select{width:100%;margin-bottom:9px;font-size:15px;padding:8px 11px;border:1px solid var(--cw-border);border-radius:4px;color:var(--cw-text);background:#fff}
-.issue-form-wrap textarea{height:85px;resize:vertical}
+.issue-form-wrap input,.issue-form-wrap textarea,.issue-form-wrap select{width:100%;margin-bottom:8px;font-size:14px;padding:7px 10px;border:1px solid var(--cw-border);border-radius:4px;color:var(--cw-text);background:#fff}
+.issue-form-wrap textarea{height:75px;resize:vertical}
 
-/* 버튼 */
-.btn-pri{background:var(--cw-navy);color:#fff;border:none;padding:9px 22px;border-radius:5px;font-size:14px;font-weight:700;cursor:pointer}
+/* ── 버튼 ── */
+.btn-pri{background:var(--cw-navy);color:#fff;border:none;padding:8px 20px;border-radius:5px;font-size:13px;font-weight:700;cursor:pointer}
 .btn-pri:hover{background:var(--cw-blue)}
 .btn-pri:disabled{opacity:0.5;cursor:not-allowed}
-.btn-ghost{background:#fff;color:var(--cw-text2);border:1px solid var(--cw-border);padding:9px 18px;border-radius:5px;font-size:14px;font-weight:600;cursor:pointer}
+.btn-ghost{background:#fff;color:var(--cw-text2);border:1px solid var(--cw-border);padding:8px 16px;border-radius:5px;font-size:13px;font-weight:600;cursor:pointer}
 .btn-ghost:hover{background:var(--cw-gray1)}
 
-/* 모달 */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,31,92,0.5);z-index:999;align-items:center;justify-content:center}
+/* ── 모달 ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,31,92,0.5);z-index:999;align-items:center;justify-content:center;padding:1rem}
 .modal-overlay.open{display:flex}
-.modal{background:#fff;border-radius:10px;width:500px;max-width:92vw;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.2)}
-.modal-hdr{background:var(--cw-navy);padding:17px 22px;display:flex;align-items:center;justify-content:space-between}
-.modal-title{font-size:16px;font-weight:800;color:#fff}
-.modal-close-btn{background:none;border:none;color:rgba(255,255,255,0.7);cursor:pointer;font-size:24px;line-height:1}
+.modal{background:#fff;border-radius:10px;width:480px;max-width:100%;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.2)}
+.modal-hdr{background:var(--cw-navy);padding:15px 20px;display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-size:15px;font-weight:800;color:#fff}
+.modal-close-btn{background:none;border:none;color:rgba(255,255,255,0.7);cursor:pointer;font-size:22px;line-height:1}
 .modal-close-btn:hover{color:#fff}
-.modal-body{padding:22px}
-.fg{margin-bottom:14px}
-.fg label{font-size:13px;font-weight:700;color:var(--cw-text2);display:block;margin-bottom:6px}
-.fg input,.fg select{width:100%;font-size:15px;padding:9px 12px;border:1px solid var(--cw-border);border-radius:5px;color:var(--cw-text);background:#fff}
+.modal-body{padding:20px;max-height:70vh;overflow-y:auto}
+.fg{margin-bottom:12px}
+.fg label{font-size:12px;font-weight:700;color:var(--cw-text2);display:block;margin-bottom:5px}
+.fg input,.fg select{width:100%;font-size:14px;padding:8px 11px;border:1px solid var(--cw-border);border-radius:5px;color:var(--cw-text);background:#fff}
 .fg input:focus,.fg select:focus{outline:none;border-color:var(--cw-blue)}
-.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.modal-footer{padding:14px 22px;border-top:1px solid var(--cw-gray2);display:flex;gap:10px;justify-content:flex-end}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal-footer{padding:12px 20px;border-top:1px solid var(--cw-gray2);display:flex;gap:9px;justify-content:flex-end}
+
+/* ── 모바일 반응형 ── */
+@media(max-width:600px){
+  .content{padding:1rem}
+  .proj-grid{grid-template-columns:1fr}
+  .dept-grid{grid-template-columns:1fr 1fr}
+  .detail-info-grid{grid-template-columns:1fr 1fr}
+  .fg-row{grid-template-columns:1fr}
+  .sum-tbl{min-width:500px}
+  .wr-proj,.wi-proj{width:100px}
+  .logo-sub{display:none}
+  .week-badge{display:none}
+  .dtab{padding:9px 12px;font-size:13px}
+}
 </style>
 </head>
 <body>
+<div class="toast" id="toast"></div>
 
-<!-- 로그인 화면 -->
-<div id="login-screen">
-  <div class="login-box">
-    <div class="login-logo">
-      <div class="login-logo-text">BEREX Healing</div>
-      <div class="login-logo-sub">상품기획 프로젝트 관리 시스템</div>
-    </div>
-    <label class="login-label">이메일</label>
-    <input class="login-input" id="login-email" type="email" placeholder="team@berex.com" onkeydown="if(event.key==='Enter')loginEmail()"/>
-    <label class="login-label">비밀번호</label>
-    <input class="login-input" id="login-pw" type="password" placeholder="비밀번호" onkeydown="if(event.key==='Enter')loginEmail()"/>
-    <button class="login-btn" id="login-btn" onclick="loginEmail()">로그인</button>
-    <div class="login-err" id="login-err"></div>
-    <hr class="login-divider">
-    <button class="google-btn" onclick="loginGoogle()">
-      <svg class="google-icon" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 7.9 2.9l5.7-5.7C34.5 6.5 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16.1 19 13 24 13c3.1 0 5.8 1.1 7.9 2.9l5.7-5.7C34.5 6.5 29.5 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.2 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8H6.4C9.8 35.5 16.4 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.3 4.1-4.2 5.4l6.2 5.2C37 37.8 44 32 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
-      Google 계정으로 로그인
-    </button>
+<div class="topbar">
+  <div class="topbar-logo">
+    <div class="logo-text">BEREX Healing</div>
+    <div class="logo-sep"></div>
+    <div class="logo-sub">상품기획 프로젝트 관리</div>
+  </div>
+  <div class="topbar-right">
+    <div class="sync-dot" id="sync-dot" title="실시간 동기화"></div>
+    <div class="week-badge" id="cur-week"></div>
   </div>
 </div>
+<div class="nav-bar">
+  <button class="nav-btn active" onclick="showPage('summary')">전체 현황</button>
+  <button class="nav-btn" onclick="showPage('projects')">프로젝트</button>
+</div>
 
-<!-- 메인 앱 -->
-<div id="app">
-  <div class="toast" id="toast"></div>
+<div class="content">
 
-  <div class="topbar">
-    <div class="topbar-logo">
-      <div class="logo-text">BEREX Healing</div>
-      <div class="logo-sep"></div>
-      <div class="logo-sub">상품기획 프로젝트 관리</div>
+  <!-- 전체 현황 -->
+  <div id="page-summary" class="page active">
+    <div class="summary-cards" id="sum-cards"></div>
+    <div class="sum-tbl-wrap">
+      <table class="sum-tbl">
+        <thead><tr>
+          <th style="width:150px">프로젝트</th>
+          <th style="width:250px">진행 현황</th>
+          <th style="width:90px">성과</th>
+          <th style="width:80px">이슈</th>
+        </tr></thead>
+        <tbody id="sum-tbody"></tbody>
+      </table>
     </div>
-    <div class="topbar-right">
-      <div class="sync-dot" id="sync-dot"></div>
-      <div class="week-badge" id="cur-week"></div>
-      <div class="user-chip" id="user-chip"></div>
-      <button class="logout-btn" onclick="doLogout()">로그아웃</button>
+    <div class="weekly-report-section">
+      <div class="wr-hdr"><div class="wr-hdr-title">프로젝트별 주요 보고</div><div class="wr-hdr-meta" id="wr-week-label"></div></div>
+      <div id="wr-body"></div>
+    </div>
+    <div class="weekly-issue-section">
+      <div class="wi-hdr">
+        <div class="wi-hdr-title">이번 주 이슈 요약 <span class="wi-hdr-badge" id="wi-badge">0</span></div>
+        <div class="wi-hdr-week" id="wi-week-label"></div>
+      </div>
+      <div id="wi-body"></div>
     </div>
   </div>
-  <div class="nav-bar">
-    <button class="nav-btn active" onclick="showPage('summary')">전체 현황</button>
-    <button class="nav-btn" onclick="showPage('projects')">프로젝트</button>
+
+  <!-- 프로젝트 목록 -->
+  <div id="page-projects" class="page">
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="setFilter('all',this)">전체</button>
+      <button class="filter-btn" onclick="setFilter('dev',this)">개발 중</button>
+      <button class="filter-btn" onclick="setFilter('ops',this)">운영 중</button>
+      <button class="filter-btn" onclick="setFilter('done',this)">개발 완료</button>
+    </div>
+    <div id="dev-sec"><div class="section-head"><div class="section-title">개발 중 <span class="count-pill dev-pill" id="dev-count">0</span></div></div><div class="proj-grid" id="dev-grid"></div></div>
+    <div id="ops-sec"><div class="section-head"><div class="section-title">운영 중 <span class="count-pill ops-pill" id="ops-count">0</span></div></div><div class="proj-grid" id="ops-grid"></div></div>
+    <div id="done-sec"><div class="section-head"><div class="section-title">개발 완료 <span class="count-pill done-pill" id="done-count">0</span></div></div><div class="proj-grid" id="done-grid"></div></div>
   </div>
 
-  <div class="content">
-
-    <!-- 전체 현황 -->
-    <div id="page-summary" class="page active">
-      <div class="summary-cards" id="sum-cards"></div>
-      <div class="sum-tbl-wrap">
-        <table class="sum-tbl">
-          <thead><tr>
-            <th style="width:140px">프로젝트</th><th style="width:80px">구분</th><th style="width:70px">등급</th>
-            <th style="width:170px">담당자</th><th style="width:110px">목표 사입가</th>
-            <th style="width:95px">투자비</th><th style="width:110px">현재 단계</th>
-            <th style="width:80px">성과</th><th style="width:70px">이슈</th>
-          </tr></thead>
-          <tbody id="sum-tbody"></tbody>
-        </table>
-      </div>
-      <div class="weekly-report-section">
-        <div class="wr-hdr"><div class="wr-hdr-title">프로젝트별 주요 보고</div><div class="wr-hdr-meta" id="wr-week-label"></div></div>
-        <div id="wr-body"></div>
-      </div>
-      <div class="weekly-issue-section">
-        <div class="wi-hdr">
-          <div class="wi-hdr-title">이번 주 이슈 요약 <span class="wi-hdr-badge" id="wi-badge">0</span></div>
-          <div class="wi-hdr-week" id="wi-week-label"></div>
-        </div>
-        <div id="wi-body"></div>
-      </div>
+  <!-- 상세 -->
+  <div id="page-detail" class="detail-page">
+    <button class="back-btn" onclick="goBack()">← 목록으로</button>
+    <div class="detail-header-card" id="d-header"></div>
+    <div class="dtabs">
+      <button class="dtab active" onclick="showDtab('depts')">담당 부서</button>
+      <button class="dtab" onclick="showDtab('schedule')">일정 관리</button>
+      <button class="dtab" onclick="showDtab('weekly')">주간 보고</button>
+      <button class="dtab" onclick="showDtab('issues')">이슈</button>
     </div>
-
-    <!-- 프로젝트 목록 -->
-    <div id="page-projects" class="page">
-      <div class="filter-row">
-        <button class="filter-btn active" onclick="setFilter('all',this)">전체</button>
-        <button class="filter-btn" onclick="setFilter('dev',this)">개발 중</button>
-        <button class="filter-btn" onclick="setFilter('ops',this)">운영 중</button>
-        <button class="filter-btn" onclick="setFilter('done',this)">개발 완료</button>
-      </div>
-      <div id="dev-sec"><div class="section-head"><div class="section-title">개발 중 <span class="count-pill dev-pill" id="dev-count">0</span></div></div><div class="proj-grid" id="dev-grid"></div></div>
-      <div id="ops-sec"><div class="section-head"><div class="section-title">운영 중 <span class="count-pill ops-pill" id="ops-count">0</span></div></div><div class="proj-grid" id="ops-grid"></div></div>
-      <div id="done-sec"><div class="section-head"><div class="section-title">개발 완료 <span class="count-pill done-pill" id="done-count">0</span></div></div><div class="proj-grid" id="done-grid"></div></div>
-    </div>
-
-    <!-- 상세 -->
-    <div id="page-detail" class="detail-page">
-      <button class="back-btn" onclick="goBack()">← 목록으로</button>
-      <div class="detail-header-card" id="d-header"></div>
-      <div class="dtabs">
-        <button class="dtab active" onclick="showDtab('depts')">담당 부서</button>
-        <button class="dtab" onclick="showDtab('schedule')">일정 관리</button>
-        <button class="dtab" onclick="showDtab('weekly')">주간 보고</button>
-        <button class="dtab" onclick="showDtab('issues')">이슈</button>
-      </div>
-      <div id="dtab-depts" class="dtab-panel active"></div>
-      <div id="dtab-schedule" class="dtab-panel"></div>
-      <div id="dtab-weekly" class="dtab-panel"></div>
-      <div id="dtab-issues" class="dtab-panel"></div>
-    </div>
-
+    <div id="dtab-depts" class="dtab-panel active"></div>
+    <div id="dtab-schedule" class="dtab-panel"></div>
+    <div id="dtab-weekly" class="dtab-panel"></div>
+    <div id="dtab-issues" class="dtab-panel"></div>
   </div>
+
 </div>
 
 <!-- 신규 프로젝트 모달 -->
@@ -388,16 +370,19 @@ html,body{font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var
         <div class="fg"><label>구분</label><select id="new-type"><option value="dev">개발 중</option><option value="ops">운영 중</option><option value="done">개발 완료</option></select></div>
         <div class="fg"><label>개발 등급</label><select id="new-grade"><option value="S">S</option><option value="A">A</option><option value="B" selected>B</option><option value="C">C</option><option value="D">D</option></select></div>
       </div>
+      <div class="fg"><label>SKU</label><input id="new-sku" placeholder="예: BH-2025-001"/></div>
       <div class="fg"><label>담당 부서 (Ctrl/Cmd+클릭으로 복수 선택)</label>
-        <select id="new-depts" multiple style="height:110px">
+        <select id="new-depts" multiple style="height:120px">
           <option value="개발" selected>개발</option><option value="기획" selected>기획</option>
-          <option value="디자인" selected>디자인</option><option value="품질">품질</option><option value="신뢰성">신뢰성</option>
+          <option value="디자인" selected>디자인</option><option value="품질">품질</option>
+          <option value="신뢰성">신뢰성</option><option value="구매">구매</option><option value="인증">인증</option>
         </select>
       </div>
       <div class="fg-row">
         <div class="fg"><label>목표 사입가</label><input id="new-price" placeholder="예: ₩8,000만"/></div>
         <div class="fg"><label>투자비</label><input id="new-invest" placeholder="예: ₩1,500만"/></div>
       </div>
+      <div class="fg"><label>📁 구글 드라이브 링크</label><input id="new-drive" placeholder="https://drive.google.com/..."/></div>
     </div>
     <div class="modal-footer">
       <button class="btn-ghost" onclick="closeModal()">취소</button>
@@ -406,483 +391,581 @@ html,body{font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var
   </div>
 </div>
 
-<!-- Firebase SDK -->
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getDatabase, ref, onValue, set, push, update, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey:"AIzaSyA6FLGeHvmkJE5ntHPxAoF508gjeqCE19U",
+  authDomain:"berex-healing-project.firebaseapp.com",
+  databaseURL:"https://berex-healing-project-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId:"berex-healing-project",
+  storageBucket:"berex-healing-project.firebasestorage.app",
+  messagingSenderId:"79136067517",
+  appId:"1:79136067517:web:395d97251b024f5482ccd4"
+});
+const db = firebase.database();
 
-// ══════════════════════════════════════════════════
-//  ✅ Firebase 설정값을 여기에 붙여넣으세요
-//  (Firebase Console → 프로젝트 설정 → 앱 추가 → 웹)
-// ══════════════════════════════════════════════════
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-  projectId: "YOUR_PROJECT",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getDatabase(app);
-const googleProvider = new GoogleAuthProvider();
-
-// ── 상태 ──
 const STAGES = ['상품발의','디자인','상품기획','개발계획','DPP','LPP','양산인정회의','출시'];
-const DEPT_KEYS = ['개발','기획','디자인','품질','신뢰성'];
-const TAG_CLS = {개발:'tag-dev',기획:'tag-plan',디자인:'tag-design',품질:'tag-quality',신뢰성:'tag-rely'};
-const AV_CLS = {개발:'av-dev',기획:'av-plan',디자인:'av-design',품질:'av-quality',신뢰성:'av-rely'};
+const DEPT_KEYS = ['개발','기획','디자인','품질','신뢰성','구매','인증'];
+const TAG_CLS = {개발:'tag-dev',기획:'tag-plan',디자인:'tag-design',품질:'tag-quality',신뢰성:'tag-rely',구매:'tag-purchase',인증:'tag-cert'};
+const AV_CLS  = {개발:'av-dev',기획:'av-plan',디자인:'av-design',품질:'av-quality',신뢰성:'av-rely',구매:'av-purchase',인증:'av-cert'};
 
-let projects = {};
-let currentId = null, prevPage = 'projects', currentFilter = 'all';
-let toastTimer = null;
+let projects = {}, currentId = null, prevPage = 'projects', currentFilter = 'all', toastTimer = null;
 
-// ── 인증 ──
-window.loginEmail = async () => {
-  const email = document.getElementById('login-email').value.trim();
-  const pw = document.getElementById('login-pw').value;
-  const btn = document.getElementById('login-btn');
-  document.getElementById('login-err').textContent = '';
-  btn.disabled = true; btn.textContent = '로그인 중...';
-  try {
-    await signInWithEmailAndPassword(auth, email, pw);
-  } catch(e) {
-    document.getElementById('login-err').textContent = '이메일 또는 비밀번호가 올바르지 않습니다.';
-    btn.disabled = false; btn.textContent = '로그인';
-  }
-};
-window.loginGoogle = async () => {
-  try { await signInWithPopup(auth, googleProvider); }
-  catch(e) { document.getElementById('login-err').textContent = 'Google 로그인에 실패했습니다.'; }
-};
-window.doLogout = () => signOut(auth);
-
-onAuthStateChanged(auth, user => {
-  if (user) {
-    document.getElementById('login-screen').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-    document.getElementById('user-chip').textContent = user.displayName || user.email;
-    startRealtimeSync();
-  } else {
-    document.getElementById('login-screen').style.display = 'flex';
-    document.getElementById('app').style.display = 'none';
+/* ── Firebase 실시간 동기화 ── */
+const dot = document.getElementById('sync-dot');
+dot.classList.add('syncing');
+db.ref('projects').on('value', function(snap) {
+  projects = snap.val() || {};
+  dot.classList.remove('syncing');
+  renderGrids();
+  renderSummary();
+  if (currentId && document.getElementById('page-detail').classList.contains('active')) {
+    var p = getProject(currentId);
+    if (p) { renderHeader(p); renderDeptTab(p); renderSchedTab(p); renderWeeklyTab(p); renderIssuesTab(p); }
   }
 });
+function setSyncing(b) { dot.classList.toggle('syncing', b); }
 
-// ── 실시간 Firebase 동기화 ──
-function startRealtimeSync() {
-  const dot = document.getElementById('sync-dot');
-  dot.classList.add('syncing');
-  onValue(ref(db, 'projects'), snap => {
-    projects = snap.val() || {};
-    dot.classList.remove('syncing');
-    renderGrids();
-    renderSummary();
-    if (currentId && document.getElementById('page-detail').classList.contains('active')) {
-      const p = getProject(currentId);
-      if (p) { renderHeader(p); renderDeptTab(p); renderSchedTab(p); renderWeeklyTab(p); renderIssuesTab(p); }
-    }
-  });
-}
-
-function setSyncing(b) {
-  document.getElementById('sync-dot').classList.toggle('syncing', b);
-}
-
+/* ── 헬퍼 ── */
 function getProject(id) {
-  const p = projects[id];
-  if (!p) return null;
+  var p = projects[id]; if (!p) return null;
   return {
-    id,
-    name: p.name || '',
-    emoji: p.emoji || '📦',
-    type: p.type || 'dev',
-    grade: p.grade || 'B',
-    price: p.price || '',
-    invest: p.invest || '',
-    depts: p.depts || [],
-    managers: p.managers || {},
-    schedule: p.schedule || STAGES.map(s => ({stage:s,plan:null,actual:null})),
-    weekly: p.weekly ? Object.entries(p.weekly).map(([k,v])=>({...v,_key:k})).sort((a,b)=>String(b.week).localeCompare(String(a.week))) : [],
-    issues: p.issues ? Object.entries(p.issues).map(([k,v])=>({...v,_key:k})) : [],
+    id: id,
+    name: p.name||'', emoji: p.emoji||'📦', type: p.type||'dev', grade: p.grade||'B',
+    sku: p.sku||'', price: p.price||'', invest: p.invest||'', depts: p.depts||[],
+    driveUrl: p.driveUrl||'',
+    managers: p.managers||{},
+    schedule: p.schedule || STAGES.map(function(s){ return {stage:s,plan:null,actual:null}; }),
+    weekly: p.weekly ? Object.entries(p.weekly).map(function(e){ return Object.assign({},e[1],{_key:e[0]}); }).sort(function(a,b){ return String(b.week).localeCompare(String(a.week)); }) : [],
+    issues: p.issues ? Object.entries(p.issues).map(function(e){ return Object.assign({},e[1],{_key:e[0]}); }) : []
   };
 }
-function getProjectList() {
-  return Object.keys(projects).map(id => getProject(id)).filter(Boolean);
-}
+function getProjectList() { return Object.keys(projects).map(function(id){ return getProject(id); }).filter(Boolean); }
 
-// ── 헬퍼 ──
 function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
 }
 function getWeekInfo() {
-  const d = new Date();
-  const j = new Date(d.getFullYear(),0,1);
-  const w = Math.ceil(((d-j)/864e5+j.getDay()+1)/7);
-  const day = d.getDay()||7;
-  const mon = new Date(d); mon.setDate(d.getDate()-(day-1));
-  const sun = new Date(mon); sun.setDate(mon.getDate()+6);
-  const fmt = dt => `${dt.getMonth()+1}/${dt.getDate()}`;
-  return { weekStr:`${d.getFullYear()}-W${w}`, rangeStr:`${fmt(mon)} ~ ${fmt(sun)}`, mon, sun };
+  var d = new Date(), j = new Date(d.getFullYear(),0,1);
+  var w = Math.ceil(((d-j)/864e5+j.getDay()+1)/7);
+  var day = d.getDay()||7;
+  var mon = new Date(d); mon.setDate(d.getDate()-(day-1));
+  var sun = new Date(mon); sun.setDate(mon.getDate()+6);
+  var fmt = function(dt){ return (dt.getMonth()+1)+'/'+dt.getDate(); };
+  return { weekStr: d.getFullYear()+'-W'+w, rangeStr: fmt(mon)+' ~ '+fmt(sun), mon: mon, sun: sun };
 }
 function isThisWeek(dateStr) {
   if (!dateStr) return false;
-  const {mon,sun} = getWeekInfo();
-  const d = new Date(dateStr);
-  return d >= mon && d <= sun;
+  var wi = getWeekInfo(); var d = new Date(dateStr); return d >= wi.mon && d <= wi.sun;
 }
 function dDiff(a,b) { if(!a||!b) return null; return Math.round((new Date(b)-new Date(a))/864e5); }
-function getSt(s) { if(s.actual) return dDiff(s.plan,s.actual)<=0?'done':'late'; return s.plan&&new Date(s.plan)<new Date()?'late':'pending'; }
+function getSt(s) {
+  if (s.actual) return dDiff(s.plan,s.actual) <= 0 ? 'done' : 'late';
+  return s.plan && new Date(s.plan) < new Date() ? 'late' : 'pending';
+}
 function getPerf(p) {
-  if(p.type==='ops') return {label:'운영 중',cls:'s-ops'};
-  if(p.type==='done') return {label:'개발 완료',cls:'s-done'};
-  const late = p.schedule.filter(s=>getSt(s)==='late').length;
-  const done = p.schedule.filter(s=>s.actual&&new Date(s.actual)<=new Date(s.plan)).length;
-  if(late>=2) return {label:'지연',cls:'s-delay'};
-  if(done>=p.schedule.length*0.7) return {label:'준수',cls:'s-ok'};
+  if (p.type==='ops') return {label:'운영 중',cls:'s-ops'};
+  if (p.type==='done') return {label:'개발 완료',cls:'s-done'};
+  var late = p.schedule.filter(function(s){ return getSt(s)==='late'; }).length;
+  var done = p.schedule.filter(function(s){ return s.actual && new Date(s.actual)<=new Date(s.plan); }).length;
+  if (late>=2) return {label:'지연',cls:'s-delay'};
+  if (done>=p.schedule.length*0.7) return {label:'준수',cls:'s-ok'};
   return {label:'주의',cls:'s-warn'};
 }
-function getCurStage(p) {
-  const d = p.schedule.filter(s=>s.actual);
-  if(!d.length) return p.schedule[0]?.stage||'-';
-  if(d.length===p.schedule.length) return '출시 완료';
-  return p.schedule[d.length]?.stage||'-';
+function getCurStageIndex(p) {
+  var done = p.schedule.filter(function(s){ return s.actual; }).length;
+  if (done >= p.schedule.length) return p.schedule.length - 1;
+  return done;
 }
-function typeBadge(t) { const m={dev:['tb-dev','개발 중'],ops:['tb-ops','운영 중'],done:['tb-done','개발 완료']}; const [cls,lbl]=m[t]||m.dev; return `<span class="type-badge ${cls}">${lbl}</span>`; }
-function gradeBadge(g) { g=g||'B'; return `<span class="grade-badge grade-${g}">${g}등급</span>`; }
+function getCurStageName(p) {
+  var done = p.schedule.filter(function(s){ return s.actual; });
+  if (!done.length) return p.schedule[0] ? p.schedule[0].stage : '-';
+  if (done.length === p.schedule.length) return '출시 완료';
+  return p.schedule[done.length] ? p.schedule[done.length].stage : '-';
+}
+function typeBadge(t) {
+  var m = {dev:['tb-dev','개발 중'],ops:['tb-ops','운영 중'],done:['tb-done','개발 완료']};
+  var r = m[t]||m.dev; return '<span class="type-badge '+r[0]+'">'+r[1]+'</span>';
+}
+function gradeBadge(g) { g=g||'B'; return '<span class="grade-badge grade-'+g+'">'+g+'등급</span>'; }
 function initials(n) { return (n||'?').slice(0,1); }
-function getMgrHtml(p) { return DEPT_KEYS.flatMap(d=>(p.managers[d]||[]).map(m=>`<span class="dept-tag ${TAG_CLS[d]}">${m.name}</span>`)).join(' '); }
+function getMgrTags(p) {
+  return DEPT_KEYS.flatMap(function(d){ return (p.managers[d]||[]).map(function(m){ return '<span class="dept-tag '+(TAG_CLS[d]||'tag-plan')+'">'+m.name+'</span>'; }); }).join(' ');
+}
 function pCls(pr) { return pr==='high'?'p-high':pr==='mid'?'p-mid':'p-low'; }
 function pLbl(pr) { return pr==='high'?'긴급':pr==='mid'?'보통':'낮음'; }
 
-// ── 전체 현황 ──
+/* ── 진척바 HTML (단계명 포함) ── */
+function stageBarHtml(p, compact) {
+  var doneCount = p.schedule.filter(function(s){ return s.actual; }).length;
+  var curIdx = doneCount < p.schedule.length ? doneCount : p.schedule.length - 1;
+  var segs = p.schedule.map(function(s, i) {
+    var st = getSt(s);
+    var cls = st === 'done' ? 'done' : (i === curIdx && doneCount < p.schedule.length ? 'current' : (st === 'late' ? 'late' : 'pending'));
+    return '<div class="'+(compact?'card-seg':'stage-seg')+' '+cls+'" title="'+s.stage+'"></div>';
+  }).join('');
+  var curName = getCurStageName(p);
+  if (compact) {
+    return '<div class="card-progress">'+
+      '<div class="card-stage-segs">'+segs+'</div>'+
+      '<div class="card-stage-info"><span class="card-cur-stage">▶ '+curName+'</span><span class="card-stage-cnt">'+doneCount+'/'+p.schedule.length+'</span></div>'+
+      '</div>';
+  } else {
+    return '<div class="progress-wrap">'+
+      '<div class="stage-segments">'+segs+'</div>'+
+      '<div class="stage-label-row"><span class="current-stage-name">▶ '+curName+'</span><span class="stage-count">'+doneCount+'/'+p.schedule.length+'</span></div>'+
+      '</div>';
+  }
+}
+
+/* ── 전체 현황 ── */
 function renderSummary() {
-  const list = getProjectList();
-  const total=list.length, dev=list.filter(p=>p.type==='dev').length, ops=list.filter(p=>p.type==='ops').length, done=list.filter(p=>p.type==='done').length;
-  const delay=list.filter(p=>getPerf(p).label==='지연').length, issues=list.reduce((a,p)=>a+p.issues.length,0);
-  document.getElementById('sum-cards').innerHTML=`
-    <div class="sum-card"><div class="sum-label">전체</div><div class="sum-val">${total}</div></div>
-    <div class="sum-card"><div class="sum-label">개발 중</div><div class="sum-val" style="color:var(--cw-navy)">${dev}</div></div>
-    <div class="sum-card"><div class="sum-label">운영 중</div><div class="sum-val" style="color:var(--cw-green)">${ops}</div></div>
-    <div class="sum-card"><div class="sum-label">개발 완료</div><div class="sum-val" style="color:#3d1fa3">${done}</div></div>
-    <div class="sum-card"><div class="sum-label">지연</div><div class="sum-val" style="color:var(--cw-red)">${delay}</div></div>
-    <div class="sum-card"><div class="sum-label">이슈</div><div class="sum-val" style="color:var(--cw-amber)">${issues}</div></div>`;
+  var list = getProjectList();
+  var total=list.length, dev=list.filter(function(p){return p.type==='dev';}).length;
+  var ops=list.filter(function(p){return p.type==='ops';}).length, done=list.filter(function(p){return p.type==='done';}).length;
+  var delay=list.filter(function(p){return getPerf(p).label==='지연';}).length;
+  var issues=list.reduce(function(a,p){return a+p.issues.length;},0);
 
-  document.getElementById('sum-tbody').innerHTML = list.map(p => {
-    const perf=getPerf(p); const dc=p.schedule.filter(s=>s.actual).length; const pct=p.schedule.length?Math.round(dc/p.schedule.length*100):0; const hi=p.issues.filter(i=>i.priority==='high').length;
-    return `<tr><td><a class="proj-link" onclick="openDetailFromSum('${p.id}')">${p.emoji} ${p.name}</a></td><td>${typeBadge(p.type)}</td><td>${gradeBadge(p.grade)}</td><td>${getMgrHtml(p)}</td><td style="font-weight:700">${p.price||'미정'}</td><td>${p.invest||'미정'}</td><td><span class="stage-tag">${getCurStage(p)}</span><div style="margin-top:4px;background:var(--cw-gray2);height:7px;border-radius:3px;width:80px"><div style="width:${pct}%;height:100%;background:var(--cw-green);border-radius:3px"></div></div></td><td><span class="status-badge ${perf.cls}">${perf.label}</span></td><td>${p.issues.length}건${hi>0?`<br><span style="color:var(--cw-red);font-size:12px;font-weight:700">긴급${hi}</span>`:''}</td></tr>`;
-  }).join('') || `<tr><td colspan="9" style="text-align:center;padding:2rem;color:var(--cw-gray3)">등록된 프로젝트가 없습니다</td></tr>`;
+  document.getElementById('sum-cards').innerHTML =
+    '<div class="sum-card"><div class="sum-label">전체</div><div class="sum-val">'+total+'</div></div>'+
+    '<div class="sum-card"><div class="sum-label">개발 중</div><div class="sum-val" style="color:var(--cw-navy)">'+dev+'</div></div>'+
+    '<div class="sum-card"><div class="sum-label">운영 중</div><div class="sum-val" style="color:var(--cw-green)">'+ops+'</div></div>'+
+    '<div class="sum-card"><div class="sum-label">개발 완료</div><div class="sum-val" style="color:#3d1fa3">'+done+'</div></div>'+
+    '<div class="sum-card"><div class="sum-label">지연</div><div class="sum-val" style="color:var(--cw-red)">'+delay+'</div></div>'+
+    '<div class="sum-card"><div class="sum-label">이슈</div><div class="sum-val" style="color:var(--cw-amber)">'+issues+'</div></div>';
 
-  renderWeeklyReports(list);
-  renderWeeklyIssues(list);
-}
-function renderWeeklyReports(list) {
-  const {weekStr,rangeStr} = getWeekInfo();
-  document.getElementById('wr-week-label').textContent = `${weekStr} · ${rangeStr}`;
-  document.getElementById('wr-body').innerHTML = list.map(p => {
-    const latest = p.weekly[0];
-    const content = latest ? `<div class="wr-week-tag">${latest.week} (${latest.date})</div><div class="wr-text">${latest.content}</div>` : `<div class="wr-empty-text">최근 등록된 보고 내용이 없습니다</div>`;
-    return `<div class="wr-row" onclick="openDetailFromSum('${p.id}');setTimeout(()=>showDtab('weekly'),50)"><div class="wr-proj"><span class="wr-proj-emoji">${p.emoji}</span><span class="wr-proj-name">${p.name}</span></div><div class="wr-content">${content}</div></div>`;
-  }).join('') || `<div class="wi-empty">등록된 프로젝트가 없습니다</div>`;
-}
-function renderWeeklyIssues(list) {
-  const {weekStr,rangeStr} = getWeekInfo();
-  document.getElementById('wi-week-label').textContent = `${weekStr} · ${rangeStr}`;
-  let weekIssues = [];
-  list.forEach(p => p.issues.forEach(iss => { if(isThisWeek(iss.date)) weekIssues.push({proj:p,iss}); }));
-  let showAll = false;
+  /* 표: 프로젝트명 + 진행현황 + 성과 + 이슈만 */
+  document.getElementById('sum-tbody').innerHTML = list.map(function(p) {
+    var perf = getPerf(p);
+    var hi = p.issues.filter(function(i){return i.priority==='high';}).length;
+    return '<tr>'+
+      '<td><a class="proj-link" onclick="openDetailFromSum(\''+p.id+'\')">'+p.emoji+' '+p.name+'</a>'+
+      (p.sku?'<br><span style="font-size:11px;color:var(--cw-gray3)">SKU: '+p.sku+'</span>':'')+'</td>'+
+      '<td>'+stageBarHtml(p, false)+'</td>'+
+      '<td><span class="status-badge '+perf.cls+'">'+perf.label+'</span></td>'+
+      '<td>'+p.issues.length+'건'+(hi>0?'<br><span style="color:var(--cw-red);font-size:11px;font-weight:700">긴급 '+hi+'</span>':'')+'</td>'+
+      '</tr>';
+  }).join('') || '<tr><td colspan="4" style="text-align:center;padding:2rem;color:var(--cw-gray3)">등록된 프로젝트가 없습니다</td></tr>';
+
+  /* 주요 보고 */
+  var wi = getWeekInfo();
+  document.getElementById('wr-week-label').textContent = wi.weekStr+' · '+wi.rangeStr;
+  document.getElementById('wr-body').innerHTML = list.map(function(p) {
+    var latest = p.weekly[0];
+    var content = latest ?
+      '<div class="wr-week-tag">'+latest.week+' ('+latest.date+')</div><div class="wr-text">'+latest.content+'</div>' :
+      '<div class="wr-empty-text">최근 등록된 보고 내용이 없습니다</div>';
+    return '<div class="wr-row" onclick="openDetailFromSum(\''+p.id+'\');setTimeout(function(){showDtab(\'weekly\')},50)">'+
+      '<div class="wr-proj"><span class="wr-proj-emoji">'+p.emoji+'</span><span class="wr-proj-name">'+p.name+'</span></div>'+
+      '<div class="wr-content">'+content+'</div></div>';
+  }).join('') || '<div class="wi-empty">등록된 프로젝트가 없습니다</div>';
+
+  /* 이슈 요약 */
+  document.getElementById('wi-week-label').textContent = wi.weekStr+' · '+wi.rangeStr;
+  var weekIssues = [];
+  list.forEach(function(p){ p.issues.forEach(function(iss){ if(isThisWeek(iss.date)) weekIssues.push({proj:p,iss:iss}); }); });
+  var showAll = false;
   if (!weekIssues.length) {
-    list.forEach(p => p.issues.forEach(iss => weekIssues.push({proj:p,iss})));
-    weekIssues.sort((a,b)=>new Date(b.iss.date)-new Date(a.iss.date));
+    list.forEach(function(p){ p.issues.forEach(function(iss){ weekIssues.push({proj:p,iss:iss}); }); });
+    weekIssues.sort(function(a,b){ return new Date(b.iss.date)-new Date(a.iss.date); });
     weekIssues = weekIssues.slice(0,5); showAll = true;
   }
-  weekIssues.sort((a,b)=>({high:0,mid:1,low:2}[a.iss.priority]-{high:0,mid:1,low:2}[b.iss.priority]));
+  weekIssues.sort(function(a,b){ return ({high:0,mid:1,low:2})[a.iss.priority]-({high:0,mid:1,low:2})[b.iss.priority]; });
   document.getElementById('wi-badge').textContent = weekIssues.length;
-  const body = document.getElementById('wi-body');
-  if (!weekIssues.length) { body.innerHTML=`<div class="wi-empty">이번 주 등록된 이슈가 없습니다 ✓</div>`; return; }
-  body.innerHTML = (showAll?`<div style="padding:10px 20px;font-size:12px;color:var(--cw-gray3);background:var(--cw-gray1);border-bottom:1px solid var(--cw-gray2)">이번 주 이슈가 없어 최근 이슈를 표시합니다</div>`:'') +
-    weekIssues.map(({proj,iss})=>`<div class="wi-row" onclick="openDetailFromSum('${proj.id}');setTimeout(()=>showDtab('issues'),50)"><div class="wi-proj"><span class="wi-proj-emoji">${proj.emoji}</span><span class="wi-proj-name">${proj.name}</span></div><div class="wi-content"><div class="wi-issue-title">${iss.title}</div><div class="wi-issue-body">${iss.body||''}</div></div><div class="wi-right"><span class="${pCls(iss.priority)}">${pLbl(iss.priority)}</span><span class="wi-date">${iss.date||''}</span></div></div>`).join('');
+  var wb = document.getElementById('wi-body');
+  if (!weekIssues.length) { wb.innerHTML = '<div class="wi-empty">이번 주 등록된 이슈가 없습니다 ✓</div>'; return; }
+  wb.innerHTML = (showAll?'<div style="padding:8px 16px;font-size:11px;color:var(--cw-gray3);background:var(--cw-gray1);border-bottom:1px solid var(--cw-gray2)">이번 주 이슈가 없어 최근 이슈를 표시합니다</div>':'') +
+    weekIssues.map(function(item) {
+      return '<div class="wi-row" onclick="openDetailFromSum(\''+item.proj.id+'\');setTimeout(function(){showDtab(\'issues\')},50)">'+
+        '<div class="wi-proj"><span class="wi-proj-emoji">'+item.proj.emoji+'</span><span class="wi-proj-name">'+item.proj.name+'</span></div>'+
+        '<div class="wi-content"><div class="wi-issue-title">'+item.iss.title+'</div><div class="wi-issue-body">'+(item.iss.body||'')+'</div></div>'+
+        '<div class="wi-right"><span class="'+pCls(item.iss.priority)+'">'+pLbl(item.iss.priority)+'</span><span class="wi-date">'+(item.iss.date||'')+'</span></div></div>';
+    }).join('');
 }
 
-// ── 카드 ──
+/* ── 프로젝트 카드 ── */
 function renderCard(p) {
-  const perf=getPerf(p);
-  const segs=p.schedule.map(s=>`<div class="tl-seg seg-${getSt(s)}" title="${s.stage}"></div>`).join('');
-  const tags=p.depts.map(d=>`<span class="dept-tag ${TAG_CLS[d]||'tag-plan'}">${d}</span>`).join('');
-  return `<div class="proj-card type-${p.type}" onclick="openDetail('${p.id}')">
-    <div class="card-type-bar"></div>
-    <div class="card-header">
-      <div class="proj-emoji">${p.emoji}</div>
-      <div class="card-meta">
-        <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap"><div class="proj-name">${p.name}</div>${typeBadge(p.type)}${gradeBadge(p.grade)}</div>
-        <div class="dept-row">${tags}</div>
-      </div>
-      <span class="status-badge ${perf.cls}">${perf.label}</span>
-    </div>
-    <div class="card-body">
-      <div class="info-row">
-        <div class="info-box"><div class="info-label">목표 사입가</div><div class="info-val">${p.price||'미정'}</div></div>
-        <div class="info-box"><div class="info-label">투자비</div><div class="info-val">${p.invest||'미정'}</div></div>
-      </div>
-      <div class="tl-label">일정 (${p.schedule.filter(s=>s.actual).length}/${p.schedule.length} 완료)</div>
-      <div class="tl-track">${segs}</div>
-    </div>
-  </div>`;
+  var perf = getPerf(p);
+  var tags = p.depts.map(function(d){ return '<span class="dept-tag '+(TAG_CLS[d]||'tag-plan')+'">'+d+'</span>'; }).join('');
+  var driveBtn = p.driveUrl ? '<a class="drive-link" href="'+p.driveUrl+'" target="_blank" onclick="event.stopPropagation()">📁 구글 드라이브</a>' : '';
+  return '<div class="proj-card type-'+p.type+'" onclick="openDetail(\''+p.id+'\')">'+
+    '<div class="card-type-bar"></div>'+
+    '<div class="card-header">'+
+    '<div class="proj-emoji">'+p.emoji+'</div>'+
+    '<div class="card-meta">'+
+    '<div style="display:flex;align-items:center;gap:5px;margin-bottom:5px;flex-wrap:wrap">'+
+    '<div class="proj-name">'+p.name+'</div>'+typeBadge(p.type)+gradeBadge(p.grade)+'</div>'+
+    (p.sku?'<div style="font-size:11px;color:var(--cw-gray3);margin-bottom:4px">SKU: '+p.sku+'</div>':'')+
+    '<div class="dept-row">'+tags+'</div>'+
+    '</div>'+
+    '<span class="status-badge '+perf.cls+'">'+perf.label+'</span>'+
+    '</div>'+
+    '<div class="card-body">'+
+    '<div class="card-info-row">'+
+    '<div class="info-box"><div class="info-label">목표 사입가</div><div class="info-val">'+(p.price||'미정')+'</div></div>'+
+    '<div class="info-box"><div class="info-label">투자비</div><div class="info-val">'+(p.invest||'미정')+'</div></div>'+
+    '</div>'+
+    stageBarHtml(p, true)+
+    driveBtn+
+    '</div></div>';
 }
+
 function renderGrids() {
-  const list = getProjectList();
-  const devP=list.filter(p=>p.type==='dev'), opsP=list.filter(p=>p.type==='ops'), doneP=list.filter(p=>p.type==='done');
-  document.getElementById('dev-count').textContent=devP.length;
-  document.getElementById('ops-count').textContent=opsP.length;
-  document.getElementById('done-count').textContent=doneP.length;
-  document.getElementById('dev-grid').innerHTML=devP.map(renderCard).join('')+`<div class="add-card-btn" onclick="openModal()"><span style="font-size:34px">＋</span><span>신규 프로젝트 추가</span></div>`;
-  document.getElementById('ops-grid').innerHTML=opsP.map(renderCard).join('');
-  document.getElementById('done-grid').innerHTML=doneP.map(renderCard).join('');
+  var list = getProjectList();
+  var devP=list.filter(function(p){return p.type==='dev';}), opsP=list.filter(function(p){return p.type==='ops';}), doneP=list.filter(function(p){return p.type==='done';});
+  document.getElementById('dev-count').textContent = devP.length;
+  document.getElementById('ops-count').textContent = opsP.length;
+  document.getElementById('done-count').textContent = doneP.length;
+  document.getElementById('dev-grid').innerHTML = devP.map(renderCard).join('') +
+    '<div class="add-card-btn" onclick="openModal()"><span style="font-size:32px">＋</span><span>신규 프로젝트 추가</span></div>';
+  document.getElementById('ops-grid').innerHTML = opsP.map(renderCard).join('');
+  document.getElementById('done-grid').innerHTML = doneP.map(renderCard).join('');
   applyFilter(currentFilter);
 }
-window.setFilter = (f,btn) => { currentFilter=f; document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); applyFilter(f); };
+function setFilter(f,btn) {
+  currentFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active'); applyFilter(f);
+}
 function applyFilter(f) {
-  document.getElementById('dev-sec').style.display=f==='ops'||f==='done'?'none':'block';
-  document.getElementById('ops-sec').style.display=f==='dev'||f==='done'?'none':'block';
-  document.getElementById('done-sec').style.display=f==='dev'||f==='ops'?'none':'block';
+  document.getElementById('dev-sec').style.display = f==='ops'||f==='done'?'none':'block';
+  document.getElementById('ops-sec').style.display = f==='dev'||f==='done'?'none':'block';
+  document.getElementById('done-sec').style.display = f==='dev'||f==='ops'?'none':'block';
 }
 
-// ── 상세 ──
-window.openDetail = id => {
-  currentId = id; const p = getProject(id); if(!p) return;
+/* ── 상세 ── */
+function openDetail(id) {
+  currentId=id; var p=getProject(id); if(!p) return;
   renderHeader(p); renderDeptTab(p); renderSchedTab(p); renderWeeklyTab(p); renderIssuesTab(p);
   showDtab('depts');
-  document.querySelectorAll('.page,.detail-page').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.page,.detail-page').forEach(function(e){e.classList.remove('active');});
   document.getElementById('page-detail').classList.add('active');
-};
-window.openDetailFromSum = id => { prevPage='summary'; openDetail(id); };
+}
+function openDetailFromSum(id) { prevPage='summary'; openDetail(id); }
 
-// ── 기본 정보 ──
+/* ── 기본 정보 헤더 ── */
 function renderHeader(p) {
-  const perf=getPerf(p);
-  document.getElementById('d-header').innerHTML=`
-    <div class="detail-title-row">
-      <span class="detail-emoji-big">${p.emoji}</span>
-      <span class="detail-name-text">${p.name}</span>
-      ${typeBadge(p.type)}${gradeBadge(p.grade)}
-      <span class="status-badge ${perf.cls}">${perf.label}</span>
-      <button class="btn-ghost" style="margin-left:auto;font-size:13px;padding:6px 16px" onclick="toggleHeaderEdit()">✏️ 기본 정보 수정</button>
-    </div>
-    <div id="dh-view" class="detail-info-grid">
-      <div class="detail-info-item"><div class="dii-label">목표 사입가</div><div class="dii-val">${p.price||'미정'}</div></div>
-      <div class="detail-info-item"><div class="dii-label">투자비</div><div class="dii-val">${p.invest||'미정'}</div></div>
-      <div class="detail-info-item"><div class="dii-label">구분</div><div class="dii-val">${p.type==='dev'?'개발 중':p.type==='ops'?'운영 중':'개발 완료'}</div></div>
-      <div class="detail-info-item"><div class="dii-label">개발 등급</div><div class="dii-val">${p.grade||'B'}등급</div></div>
-    </div>
-    <div id="dh-edit" style="display:none">
-      <div class="detail-info-grid" style="margin-bottom:14px">
-        <div class="detail-info-item"><div class="dii-label">프로젝트명</div><input class="dii-input" id="he-name" value="${p.name}"/></div>
-        <div class="detail-info-item"><div class="dii-label">이모지</div><input class="dii-input" id="he-emoji" value="${p.emoji}" maxlength="2"/></div>
-        <div class="detail-info-item"><div class="dii-label">목표 사입가</div><input class="dii-input" id="he-price" value="${p.price||''}"/></div>
-        <div class="detail-info-item"><div class="dii-label">투자비</div><input class="dii-input" id="he-invest" value="${p.invest||''}"/></div>
-        <div class="detail-info-item"><div class="dii-label">구분</div><select class="dii-input" id="he-type"><option value="dev" ${p.type==='dev'?'selected':''}>개발 중</option><option value="ops" ${p.type==='ops'?'selected':''}>운영 중</option><option value="done" ${p.type==='done'?'selected':''}>개발 완료</option></select></div>
-        <div class="detail-info-item"><div class="dii-label">개발 등급</div><select class="dii-input" id="he-grade">${['S','A','B','C','D'].map(g=>`<option value="${g}" ${p.grade===g?'selected':''}>${g}등급</option>`).join('')}</select></div>
-      </div>
-      <div style="display:flex;gap:8px"><button class="btn-pri" id="he-save-btn" style="font-size:13px;padding:7px 18px" onclick="saveHeader()">저장</button><button class="btn-ghost" style="font-size:13px" onclick="toggleHeaderEdit()">취소</button></div>
-    </div>`;
+  var perf = getPerf(p);
+  var driveSection = '<div class="fg" style="margin-top:10px"><div class="dii-label">📁 구글 드라이브</div>'+
+    (p.driveUrl ?
+      '<a class="drive-link" href="'+p.driveUrl+'" target="_blank">📁 드라이브 열기</a>' :
+      '<span style="font-size:13px;color:var(--cw-gray3)">링크 없음 — 기본 정보 수정에서 추가하세요</span>')+
+    '</div>';
+  document.getElementById('d-header').innerHTML =
+    '<div class="detail-title-row">'+
+    '<span class="detail-emoji-big">'+p.emoji+'</span>'+
+    '<span class="detail-name-text">'+p.name+'</span>'+
+    typeBadge(p.type)+gradeBadge(p.grade)+
+    '<span class="status-badge '+perf.cls+'">'+perf.label+'</span>'+
+    '<button class="btn-ghost" style="margin-left:auto;font-size:12px;padding:5px 14px" onclick="toggleHeaderEdit()">✏️ 기본 정보 수정</button>'+
+    '</div>'+
+    '<div id="dh-view" class="detail-info-grid">'+
+    '<div class="detail-info-item"><div class="dii-label">목표 사입가</div><div class="dii-val">'+(p.price||'미정')+'</div></div>'+
+    '<div class="detail-info-item"><div class="dii-label">투자비</div><div class="dii-val">'+(p.invest||'미정')+'</div></div>'+
+    '<div class="detail-info-item"><div class="dii-label">SKU</div><div class="dii-val">'+(p.sku||'미등록')+'</div></div>'+
+    '<div class="detail-info-item"><div class="dii-label">구분</div><div class="dii-val">'+(p.type==='dev'?'개발 중':p.type==='ops'?'운영 중':'개발 완료')+'</div></div>'+
+    '<div class="detail-info-item"><div class="dii-label">개발 등급</div><div class="dii-val">'+(p.grade||'B')+'등급</div></div>'+
+    '</div>'+
+    driveSection+
+    '<div id="dh-edit" style="display:none">'+
+    '<div class="detail-info-grid" style="margin-bottom:12px">'+
+    '<div class="detail-info-item"><div class="dii-label">프로젝트명</div><input class="dii-input" id="he-name" value="'+p.name+'"/></div>'+
+    '<div class="detail-info-item"><div class="dii-label">이모지</div><input class="dii-input" id="he-emoji" value="'+p.emoji+'" maxlength="2"/></div>'+
+    '<div class="detail-info-item"><div class="dii-label">목표 사입가</div><input class="dii-input" id="he-price" value="'+(p.price||'')+'"/></div>'+
+    '<div class="detail-info-item"><div class="dii-label">투자비</div><input class="dii-input" id="he-invest" value="'+(p.invest||'')+'"/></div>'+
+    '<div class="detail-info-item"><div class="dii-label">SKU</div><input class="dii-input" id="he-sku" value="'+(p.sku||'')+'"/></div>'+
+    '<div class="detail-info-item"><div class="dii-label">구분</div><select class="dii-input" id="he-type">'+
+    '<option value="dev"'+(p.type==='dev'?' selected':'')+'>개발 중</option>'+
+    '<option value="ops"'+(p.type==='ops'?' selected':'')+'>운영 중</option>'+
+    '<option value="done"'+(p.type==='done'?' selected':'')+'>개발 완료</option>'+
+    '</select></div>'+
+    '<div class="detail-info-item"><div class="dii-label">개발 등급</div><select class="dii-input" id="he-grade">'+
+    ['S','A','B','C','D'].map(function(g){ return '<option value="'+g+'"'+(p.grade===g?' selected':'')+'>'+g+'등급</option>'; }).join('')+
+    '</select></div>'+
+    '</div>'+
+    '<div class="fg"><div class="dii-label" style="margin-bottom:6px">📁 구글 드라이브 링크</div>'+
+    '<div class="drive-input-wrap">'+
+    '<input id="he-drive" value="'+(p.driveUrl||'')+'" placeholder="https://drive.google.com/..."/>'+
+    '</div></div>'+
+    '<div style="display:flex;gap:8px;margin-top:12px">'+
+    '<button class="btn-pri" id="he-save-btn" style="font-size:12px;padding:7px 16px" onclick="saveHeader()">저장</button>'+
+    '<button class="btn-ghost" style="font-size:12px" onclick="toggleHeaderEdit()">취소</button>'+
+    '</div></div>';
 }
-window.toggleHeaderEdit = () => {
-  const v=document.getElementById('dh-view'),e=document.getElementById('dh-edit');
-  const isEdit=e.style.display!=='none'; v.style.display=isEdit?'grid':'none'; e.style.display=isEdit?'none':'block';
-};
-window.saveHeader = async () => {
-  const p=getProject(currentId); if(!p) return;
-  const btn=document.getElementById('he-save-btn'); btn.disabled=true; btn.textContent='저장 중...';
-  const fields={name:document.getElementById('he-name').value.trim()||p.name,emoji:document.getElementById('he-emoji').value.trim()||p.emoji,price:document.getElementById('he-price').value.trim(),invest:document.getElementById('he-invest').value.trim(),type:document.getElementById('he-type').value,grade:document.getElementById('he-grade').value};
+function toggleHeaderEdit() {
+  var v=document.getElementById('dh-view'), e=document.getElementById('dh-edit');
+  var isEdit=e.style.display!=='none'; v.style.display=isEdit?'grid':'none'; e.style.display=isEdit?'none':'block';
+}
+function saveHeader() {
+  var p=getProject(currentId); if(!p) return;
+  var btn=document.getElementById('he-save-btn'); btn.disabled=true; btn.textContent='저장 중...';
+  var upd={
+    name: document.getElementById('he-name').value.trim()||p.name,
+    emoji: document.getElementById('he-emoji').value.trim()||p.emoji,
+    price: document.getElementById('he-price').value.trim(),
+    invest: document.getElementById('he-invest').value.trim(),
+    sku: document.getElementById('he-sku').value.trim(),
+    type: document.getElementById('he-type').value,
+    grade: document.getElementById('he-grade').value,
+    driveUrl: document.getElementById('he-drive').value.trim()
+  };
   setSyncing(true);
-  await update(ref(db,`projects/${currentId}`), fields);
-  setSyncing(false); showToast('기본 정보가 저장되었습니다'); btn.disabled=false; btn.textContent='저장';
-};
+  db.ref('projects/'+currentId).update(upd).then(function(){
+    setSyncing(false); showToast('기본 정보가 저장되었습니다'); btn.disabled=false; btn.textContent='저장';
+  });
+}
 
-// ── 담당 부서 ──
+/* ── 담당 부서 ── */
 function renderDeptTab(p) {
-  document.getElementById('dtab-depts').innerHTML=`<div class="dept-grid">${DEPT_KEYS.map(dept => {
-    const list=(p.managers[dept]||[]);
-    const mHtml=list.map((m,i)=>`
-      <div class="dm-member" id="dmm-${dept}-${i}">
-        <div class="dm-avatar ${AV_CLS[dept]}">${initials(m.name)}</div>
-        <div class="dm-info"><div class="dm-name-text">${m.name}</div><div class="dm-role-text">${m.role||''}</div></div>
-        <div class="dm-actions">
-          <button class="dm-icon-btn" onclick="startEdit('${dept}',${i})">✏️</button>
-          <button class="dm-icon-btn" onclick="delMember('${dept}',${i})">🗑</button>
-        </div>
-      </div>
-      <div class="dm-edit-form" id="dmef-${dept}-${i}">
-        <input id="ef-n-${dept}-${i}" value="${m.name}" placeholder="이름"/>
-        <input id="ef-r-${dept}-${i}" value="${m.role||''}" placeholder="역할"/>
-        <div class="dm-btn-row"><button class="dm-sm-btn pri" onclick="saveEdit('${dept}',${i})">저장</button><button class="dm-sm-btn" onclick="cancelEdit('${dept}',${i})">취소</button></div>
-      </div>`).join('');
-    return `<div class="dm-card"><div class="dm-head"><span class="dept-tag ${TAG_CLS[dept]}" style="font-size:13px;font-weight:800">${dept}</span></div><div id="dml-${dept}">${mHtml}</div><div class="dm-edit-form" id="dmaf-${dept}"><input id="af-n-${dept}" placeholder="이름"/><input id="af-r-${dept}" placeholder="역할"/><div class="dm-btn-row"><button class="dm-sm-btn pri" onclick="saveMember('${dept}')">추가</button><button class="dm-sm-btn" onclick="hideAdd('${dept}')">취소</button></div></div><button class="dm-add-btn" id="dmab-${dept}" onclick="showAdd('${dept}')">+ 담당자 추가</button></div>`;
-  }).join('')}</div>`;
+  document.getElementById('dtab-depts').innerHTML = '<div class="dept-grid">'+
+    DEPT_KEYS.map(function(dept) {
+      var list = p.managers[dept]||[];
+      var mHtml = list.map(function(m,i) {
+        return '<div class="dm-member" id="dmm-'+dept+'-'+i+'">'+
+          '<div class="dm-avatar '+(AV_CLS[dept]||'av-plan')+'">'+initials(m.name)+'</div>'+
+          '<div class="dm-info"><div class="dm-name-text">'+m.name+'</div><div class="dm-role-text">'+(m.role||'')+'</div></div>'+
+          '<div class="dm-actions">'+
+          '<button class="dm-icon-btn" onclick="startEdit(\''+dept+'\','+i+')">✏️</button>'+
+          '<button class="dm-icon-btn" onclick="delMember(\''+dept+'\','+i+')">🗑</button>'+
+          '</div></div>'+
+          '<div class="dm-edit-form" id="dmef-'+dept+'-'+i+'">'+
+          '<input id="ef-n-'+dept+'-'+i+'" value="'+m.name+'" placeholder="이름"/>'+
+          '<input id="ef-r-'+dept+'-'+i+'" value="'+(m.role||'')+'" placeholder="역할"/>'+
+          '<div class="dm-btn-row">'+
+          '<button class="dm-sm-btn pri" onclick="saveEdit(\''+dept+'\','+i+')">저장</button>'+
+          '<button class="dm-sm-btn" onclick="cancelEdit(\''+dept+'\','+i+')">취소</button>'+
+          '</div></div>';
+      }).join('');
+      return '<div class="dm-card">'+
+        '<div class="dm-head"><span class="dept-tag '+(TAG_CLS[dept]||'tag-plan')+'" style="font-size:12px;font-weight:800">'+dept+'</span></div>'+
+        '<div id="dml-'+dept+'">'+mHtml+'</div>'+
+        '<div class="dm-edit-form" id="dmaf-'+dept+'">'+
+        '<input id="af-n-'+dept+'" placeholder="이름"/>'+
+        '<input id="af-r-'+dept+'" placeholder="역할"/>'+
+        '<div class="dm-btn-row">'+
+        '<button class="dm-sm-btn pri" onclick="saveMember(\''+dept+'\')">추가</button>'+
+        '<button class="dm-sm-btn" onclick="hideAdd(\''+dept+'\')">취소</button>'+
+        '</div></div>'+
+        '<button class="dm-add-btn" id="dmab-'+dept+'" onclick="showAdd(\''+dept+'\')">+ 담당자 추가</button>'+
+        '</div>';
+    }).join('')+'</div>';
 }
-window.startEdit=(d,i)=>{document.getElementById(`dmm-${d}-${i}`).style.display='none';document.getElementById(`dmef-${d}-${i}`).classList.add('open');};
-window.cancelEdit=(d,i)=>{document.getElementById(`dmm-${d}-${i}`).style.display='flex';document.getElementById(`dmef-${d}-${i}`).classList.remove('open');};
-window.saveEdit=async(dept,i)=>{
-  const p=getProject(currentId); const n=document.getElementById(`ef-n-${dept}-${i}`).value.trim(); const r=document.getElementById(`ef-r-${dept}-${i}`).value.trim(); if(!n) return;
-  const mgrs=[...(p.managers[dept]||[])]; mgrs[i]={name:n,role:r};
-  setSyncing(true); await set(ref(db,`projects/${currentId}/managers/${dept}`),mgrs); setSyncing(false); showToast('저장되었습니다');
-};
-window.delMember=async(dept,i)=>{
-  if(!confirm('삭제할까요?')) return;
-  const p=getProject(currentId); const mgrs=[...(p.managers[dept]||[])]; mgrs.splice(i,1);
-  setSyncing(true); await set(ref(db,`projects/${currentId}/managers/${dept}`),mgrs); setSyncing(false);
-};
-window.showAdd=d=>{document.getElementById(`dmaf-${d}`).classList.add('open');document.getElementById(`dmab-${d}`).style.display='none';};
-window.hideAdd=d=>{document.getElementById(`dmaf-${d}`).classList.remove('open');document.getElementById(`dmab-${d}`).style.display='';};
-window.saveMember=async dept=>{
-  const n=document.getElementById(`af-n-${dept}`).value.trim(); const r=document.getElementById(`af-r-${dept}`).value.trim(); if(!n) return;
-  const p=getProject(currentId); const mgrs=[...(p.managers[dept]||[]),{name:n,role:r}];
-  setSyncing(true); await set(ref(db,`projects/${currentId}/managers/${dept}`),mgrs); setSyncing(false);
-  document.getElementById(`af-n-${dept}`).value=''; document.getElementById(`af-r-${dept}`).value=''; hideAdd(dept); showToast('담당자가 추가되었습니다');
-};
+function startEdit(d,i){document.getElementById('dmm-'+d+'-'+i).style.display='none';document.getElementById('dmef-'+d+'-'+i).classList.add('open');}
+function cancelEdit(d,i){document.getElementById('dmm-'+d+'-'+i).style.display='flex';document.getElementById('dmef-'+d+'-'+i).classList.remove('open');}
+function saveEdit(dept,i){
+  var p=getProject(currentId);
+  var n=document.getElementById('ef-n-'+dept+'-'+i).value.trim();
+  var r=document.getElementById('ef-r-'+dept+'-'+i).value.trim();
+  if(!n)return;
+  var mgrs=[].concat(p.managers[dept]||[]); mgrs[i]={name:n,role:r};
+  setSyncing(true); db.ref('projects/'+currentId+'/managers/'+dept).set(mgrs).then(function(){setSyncing(false);showToast('저장되었습니다');});
+}
+function delMember(dept,i){
+  if(!confirm('삭제할까요?'))return;
+  var p=getProject(currentId); var mgrs=[].concat(p.managers[dept]||[]); mgrs.splice(i,1);
+  setSyncing(true); db.ref('projects/'+currentId+'/managers/'+dept).set(mgrs).then(function(){setSyncing(false);});
+}
+function showAdd(d){document.getElementById('dmaf-'+d).classList.add('open');document.getElementById('dmab-'+d).style.display='none';}
+function hideAdd(d){document.getElementById('dmaf-'+d).classList.remove('open');document.getElementById('dmab-'+d).style.display='';}
+function saveMember(dept){
+  var n=document.getElementById('af-n-'+dept).value.trim();
+  var r=document.getElementById('af-r-'+dept).value.trim();
+  if(!n)return;
+  var p=getProject(currentId); var mgrs=[].concat(p.managers[dept]||[]).concat([{name:n,role:r}]);
+  setSyncing(true); db.ref('projects/'+currentId+'/managers/'+dept).set(mgrs).then(function(){
+    setSyncing(false);
+    document.getElementById('af-n-'+dept).value=''; document.getElementById('af-r-'+dept).value='';
+    hideAdd(dept); showToast('담당자가 추가되었습니다');
+  });
+}
 
-// ── 일정 ──
+/* ── 일정 ── */
 function renderSchedTab(p) {
-  document.getElementById('dtab-schedule').innerHTML=`
-    <p style="font-size:13px;color:var(--cw-gray3);margin-bottom:14px;font-weight:600">📅 목표일·실적일을 직접 입력하세요. 변경 즉시 모든 팀원에게 실시간 반영됩니다.</p>
-    <div class="sched-wrap"><table class="sched-tbl">
-      <thead><tr><th>단계</th><th>목표일</th><th>실적일</th><th>달성</th><th>성과</th></tr></thead>
-      <tbody>${p.schedule.map((s,i)=>{
-        const st=getSt(s);
-        let perf='';
-        if(s.actual){const d=dDiff(s.plan,s.actual);perf=d<=0?`<span class="status-badge s-ok">${d===0?'정시':Math.abs(d)+'일 조기'}</span>`:`<span class="status-badge s-delay">${d}일 지연</span>`;}
-        else if(st==='late'&&s.plan){const d=dDiff(s.plan,new Date().toISOString().slice(0,10));perf=`<span class="status-badge s-delay">${d}일 경과</span>`;}
-        else perf=`<span style="font-size:12px;color:var(--cw-gray3)">미도래</span>`;
-        const fc=st==='done'?'var(--cw-green)':st==='late'?'var(--cw-red)':'var(--cw-gray2)';
-        return `<tr><td style="font-weight:700">${s.stage}</td><td><input class="date-input${!s.plan?' empty':''}" type="date" value="${s.plan||''}" onchange="updateSched(${i},'plan',this.value)"/></td><td><input class="date-input${!s.actual?' empty':''}" type="date" value="${s.actual||''}" onchange="updateSched(${i},'actual',this.value)"/></td><td><div class="prog-bar"><div class="prog-fill" style="width:${s.actual?100:0}%;background:${fc}"></div></div></td><td>${perf}</td></tr>`;
-      }).join('')}</tbody>
-    </table></div>`;
+  var rows = p.schedule.map(function(s,i){
+    var st=getSt(s), perf='', fc=st==='done'?'var(--cw-green)':st==='late'?'var(--cw-red)':'var(--cw-gray2)';
+    if(s.actual){var d=dDiff(s.plan,s.actual);perf=d<=0?'<span class="status-badge s-ok">'+(d===0?'정시':Math.abs(d)+'일 조기')+'</span>':'<span class="status-badge s-delay">'+d+'일 지연</span>';}
+    else if(st==='late'&&s.plan){var d2=dDiff(s.plan,new Date().toISOString().slice(0,10));perf='<span class="status-badge s-delay">'+d2+'일 경과</span>';}
+    else perf='<span style="font-size:12px;color:var(--cw-gray3)">미도래</span>';
+    return '<tr>'+
+      '<td style="font-weight:700">'+s.stage+'</td>'+
+      '<td><input class="date-input'+(s.plan?'':' empty')+'" type="date" value="'+(s.plan||'')+'" onchange="updateSched('+i+',\'plan\',this.value)"/></td>'+
+      '<td><input class="date-input'+(s.actual?'':' empty')+'" type="date" value="'+(s.actual||'')+'" onchange="updateSched('+i+',\'actual\',this.value)"/></td>'+
+      '<td><div style="background:var(--cw-gray2);height:6px;border-radius:3px;width:60px;overflow:hidden"><div style="width:'+(s.actual?100:0)+'%;height:100%;background:'+fc+'"></div></div></td>'+
+      '<td>'+perf+'</td></tr>';
+  }).join('');
+  document.getElementById('dtab-schedule').innerHTML =
+    '<p style="font-size:12px;color:var(--cw-gray3);margin-bottom:12px;font-weight:600">📅 목표일·실적일을 직접 입력하세요. 변경 즉시 모든 팀원에게 실시간 반영됩니다.</p>'+
+    '<div class="sched-wrap"><table class="sched-tbl">'+
+    '<thead><tr><th>단계</th><th>목표일</th><th>실적일</th><th>달성</th><th>성과</th></tr></thead>'+
+    '<tbody>'+rows+'</tbody></table></div>';
 }
-window.updateSched=async(i,field,val)=>{
-  setSyncing(true); await set(ref(db,`projects/${currentId}/schedule/${i}/${field}`),val||null); setSyncing(false); showToast('일정이 저장되었습니다');
-};
+function updateSched(i,field,val){
+  setSyncing(true);
+  db.ref('projects/'+currentId+'/schedule/'+i+'/'+field).set(val||null).then(function(){setSyncing(false);showToast('일정이 저장되었습니다');});
+}
 
-// ── 주간 보고 ──
+/* ── 주간 보고 (버그 수정: 저장 전 내용 보존) ── */
 function renderWeeklyTab(p) {
-  const {weekStr}=getWeekInfo();
-  const thisWeekEntry=p.weekly.find(w=>w.week===weekStr);
-  const histHtml=p.weekly.length?p.weekly.map(wk=>`<div class="history-row"><div class="hw-label">${wk.week}</div><div class="hw-text">${wk.content}</div><button class="hw-del" onclick="delWeekly('${wk._key}')">✕</button></div>`).join(''):`<div style="text-align:center;padding:2rem;color:var(--cw-gray3);font-size:14px">보고 이력이 없습니다</div>`;
-  document.getElementById('dtab-weekly').innerHTML=`
-    <div class="weekly-section">
-      <div class="weekly-hdr"><div class="weekly-hdr-title">주간 보고 작성</div><div class="weekly-meta">${weekStr}</div></div>
-      <div class="weekly-body">
-        <textarea class="weekly-textarea" id="w-content" placeholder="이번 주 진행 사항, 완료 단계, 차주 계획, 특이사항 등을 입력하세요...">${thisWeekEntry?thisWeekEntry.content:''}</textarea>
-        <div style="display:flex;align-items:center;gap:12px">
-          <button class="weekly-save-btn" id="w-save-btn" onclick="saveWeekly()">${thisWeekEntry?'수정 저장':'저장'}</button>
-          <span class="weekly-saved" id="w-saved">✓ 저장되었습니다</span>
-        </div>
-      </div>
-    </div>
-    <div class="weekly-section">
-      <div class="weekly-hdr"><div class="weekly-hdr-title">보고 이력</div><div class="weekly-meta">${p.weekly.length}건</div></div>
-      <div class="weekly-body">${histHtml}</div>
-    </div>`;
-}
-window.saveWeekly=async()=>{
-  const content=document.getElementById('w-content').value.trim(); if(!content) return;
-  const {weekStr}=getWeekInfo(); const today=new Date().toISOString().slice(0,10);
-  const p=getProject(currentId);
-  const btn=document.getElementById('w-save-btn'); btn.disabled=true; btn.textContent='저장 중...';
-  const existing=p.weekly.find(w=>w.week===weekStr);
-  setSyncing(true);
-  if(existing) { await set(ref(db,`projects/${currentId}/weekly/${existing._key}`),{week:weekStr,date:today,content}); }
-  else { await push(ref(db,`projects/${currentId}/weekly`),{week:weekStr,date:today,content}); }
-  setSyncing(false);
-  btn.disabled=false; btn.textContent='수정 저장';
-  const sv=document.getElementById('w-saved'); sv.style.display='block'; setTimeout(()=>sv.style.display='none',2500);
-  showToast('주간 보고가 저장되었습니다');
-};
-window.delWeekly=async key=>{
-  if(!confirm('이 보고 내역을 삭제할까요?')) return;
-  setSyncing(true); await remove(ref(db,`projects/${currentId}/weekly/${key}`)); setSyncing(false);
-};
+  var weekStr = getWeekInfo().weekStr;
+  var thisWeekEntry = p.weekly.filter(function(w){return w.week===weekStr;})[0];
+  var savedContent = thisWeekEntry ? thisWeekEntry.content : '';
+  var histHtml = p.weekly.length ? p.weekly.map(function(wk){
+    return '<div class="history-row">'+
+      '<div class="hw-label">'+wk.week+'</div>'+
+      '<div class="hw-text">'+wk.content+'</div>'+
+      '<button class="hw-del" onclick="delWeekly(\''+wk._key+'\')">✕</button>'+
+      '</div>';
+  }).join('') : '<div style="text-align:center;padding:2rem;color:var(--cw-gray3);font-size:13px">보고 이력이 없습니다</div>';
 
-// ── 이슈 ──
+  document.getElementById('dtab-weekly').innerHTML =
+    '<div class="weekly-section">'+
+    '<div class="weekly-hdr"><div class="weekly-hdr-title">주간 보고 작성</div><div class="weekly-meta">'+weekStr+'</div></div>'+
+    '<div class="weekly-body">'+
+    '<textarea class="weekly-textarea" id="w-content" placeholder="이번 주 진행 사항, 완료 단계, 차주 계획, 특이사항 등을 입력하세요...">'+savedContent+'</textarea>'+
+    '<div style="display:flex;align-items:center;gap:10px">'+
+    '<button class="weekly-save-btn" id="w-save-btn" onclick="saveWeekly()">'+(thisWeekEntry?'수정 저장':'저장')+'</button>'+
+    '<span class="weekly-saved" id="w-saved">✓ 저장되었습니다</span>'+
+    '</div></div></div>'+
+    '<div class="weekly-section">'+
+    '<div class="weekly-hdr"><div class="weekly-hdr-title">보고 이력</div><div class="weekly-meta">'+p.weekly.length+'건</div></div>'+
+    '<div class="weekly-body" id="w-history">'+histHtml+'</div></div>';
+}
+
+/* 핵심 버그 수정: 저장 전 textarea 내용을 변수에 보존 */
+function saveWeekly() {
+  var textarea = document.getElementById('w-content');
+  if (!textarea) return;
+  var content = textarea.value.trim();
+  if (!content) return;
+
+  var weekStr = getWeekInfo().weekStr;
+  var today = new Date().toISOString().slice(0,10);
+  var p = getProject(currentId);
+  var btn = document.getElementById('w-save-btn');
+  btn.disabled = true; btn.textContent = '저장 중...';
+
+  var existing = p.weekly.filter(function(w){return w.week===weekStr;})[0];
+  var entry = {week:weekStr, date:today, content:content};
+
+  setSyncing(true);
+  var prom = existing ?
+    db.ref('projects/'+currentId+'/weekly/'+existing._key).set(entry) :
+    db.ref('projects/'+currentId+'/weekly').push(entry);
+
+  prom.then(function(){
+    setSyncing(false);
+    btn.disabled = false; btn.textContent = '수정 저장';
+    var sv = document.getElementById('w-saved');
+    if (sv) { sv.style.display='block'; setTimeout(function(){sv.style.display='none';},2500); }
+    showToast('주간 보고가 저장되었습니다');
+  }).catch(function(err){
+    setSyncing(false);
+    btn.disabled = false; btn.textContent = '저장';
+    showToast('저장 실패: '+err.message);
+  });
+}
+function delWeekly(key){
+  if(!confirm('삭제할까요?'))return;
+  setSyncing(true); db.ref('projects/'+currentId+'/weekly/'+key).remove().then(function(){setSyncing(false);});
+}
+
+/* ── 이슈 ── */
 function renderIssuesTab(p) {
-  const listHtml=p.issues.length?p.issues.map(iss=>`
-    <div class="issue-card">
-      <div class="issue-top"><span class="issue-title-text">${iss.title}</span><div style="display:flex;align-items:center;gap:8px"><span class="issue-date-text">${iss.date||''}</span><button class="issue-del-btn" onclick="delIssue('${iss._key}')">🗑</button></div></div>
-      <div class="issue-body-text">${iss.body||''}</div>
-      <span class="${pCls(iss.priority)}">${pLbl(iss.priority)}</span>
-    </div>`).join(''):`<div style="text-align:center;padding:2.5rem;color:var(--cw-gray3);font-size:14px">등록된 이슈가 없습니다</div>`;
-  document.getElementById('dtab-issues').innerHTML=`
-    <div>${listHtml}</div>
-    <button class="add-issue-btn" onclick="toggleIssueForm()">+ 이슈 추가</button>
-    <div class="issue-form-wrap" id="issue-form">
-      <input id="iss-title" placeholder="이슈 제목"/>
-      <textarea id="iss-body" placeholder="내용"></textarea>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <select id="iss-priority"><option value="high">긴급</option><option value="mid" selected>보통</option><option value="low">낮음</option></select>
-        <input id="iss-date" type="date" value="${new Date().toISOString().slice(0,10)}"/>
-      </div>
-      <div style="display:flex;gap:8px;margin-top:10px">
-        <button class="btn-pri" id="iss-save-btn" onclick="addIssue()">저장</button>
-        <button class="btn-ghost" onclick="toggleIssueForm()">취소</button>
-      </div>
-    </div>`;
+  var listHtml = p.issues.length ? p.issues.map(function(iss){
+    return '<div class="issue-card">'+
+      '<div class="issue-top">'+
+      '<span class="issue-title-text">'+iss.title+'</span>'+
+      '<div style="display:flex;align-items:center;gap:7px">'+
+      '<span class="issue-date-text">'+(iss.date||'')+'</span>'+
+      '<button class="issue-del-btn" onclick="delIssue(\''+iss._key+'\')">🗑</button>'+
+      '</div></div>'+
+      '<div class="issue-body-text">'+(iss.body||'')+'</div>'+
+      '<span class="'+pCls(iss.priority)+'">'+pLbl(iss.priority)+'</span>'+
+      '</div>';
+  }).join('') : '<div style="text-align:center;padding:2rem;color:var(--cw-gray3);font-size:13px">등록된 이슈가 없습니다</div>';
+
+  document.getElementById('dtab-issues').innerHTML =
+    '<div>'+listHtml+'</div>'+
+    '<button class="add-issue-btn" onclick="toggleIssueForm()">+ 이슈 추가</button>'+
+    '<div class="issue-form-wrap" id="issue-form">'+
+    '<input id="iss-title" placeholder="이슈 제목"/>'+
+    '<textarea id="iss-body" placeholder="내용"></textarea>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">'+
+    '<select id="iss-priority"><option value="high">긴급</option><option value="mid" selected>보통</option><option value="low">낮음</option></select>'+
+    '<input id="iss-date" type="date" value="'+new Date().toISOString().slice(0,10)+'"/>'+
+    '</div>'+
+    '<div style="display:flex;gap:8px;margin-top:9px">'+
+    '<button class="btn-pri" id="iss-save-btn" onclick="addIssue()">저장</button>'+
+    '<button class="btn-ghost" onclick="toggleIssueForm()">취소</button>'+
+    '</div></div>';
 }
-window.toggleIssueForm=()=>document.getElementById('issue-form').classList.toggle('open');
-window.addIssue=async()=>{
-  const t=document.getElementById('iss-title').value.trim(); if(!t) return;
-  const btn=document.getElementById('iss-save-btn'); btn.disabled=true; btn.textContent='저장 중...';
+function toggleIssueForm(){ document.getElementById('issue-form').classList.toggle('open'); }
+function addIssue(){
+  var t=document.getElementById('iss-title').value.trim(); if(!t)return;
+  var btn=document.getElementById('iss-save-btn'); btn.disabled=true; btn.textContent='저장 중...';
   setSyncing(true);
-  await push(ref(db,`projects/${currentId}/issues`),{title:t,body:document.getElementById('iss-body').value.trim(),priority:document.getElementById('iss-priority').value,date:document.getElementById('iss-date').value||new Date().toISOString().slice(0,10)});
-  setSyncing(false); btn.disabled=false; btn.textContent='저장'; showToast('이슈가 등록되었습니다');
-};
-window.delIssue=async key=>{
-  if(!confirm('이 이슈를 삭제할까요?')) return;
-  setSyncing(true); await remove(ref(db,`projects/${currentId}/issues/${key}`)); setSyncing(false);
-};
+  db.ref('projects/'+currentId+'/issues').push({
+    title:t, body:document.getElementById('iss-body').value.trim(),
+    priority:document.getElementById('iss-priority').value,
+    date:document.getElementById('iss-date').value||new Date().toISOString().slice(0,10)
+  }).then(function(){ setSyncing(false); btn.disabled=false; btn.textContent='저장'; showToast('이슈가 등록되었습니다'); });
+}
+function delIssue(key){
+  if(!confirm('이 이슈를 삭제할까요?'))return;
+  setSyncing(true); db.ref('projects/'+currentId+'/issues/'+key).remove().then(function(){setSyncing(false);});
+}
 
-// ── 신규 프로젝트 ──
-window.openModal=()=>document.getElementById('add-modal').classList.add('open');
-window.closeModal=()=>document.getElementById('add-modal').classList.remove('open');
-window.addProject=async()=>{
-  const name=document.getElementById('new-name').value.trim(); if(!name) return;
-  const btn=document.getElementById('add-proj-btn'); btn.disabled=true; btn.textContent='추가 중...';
-  const depts=Array.from(document.getElementById('new-depts').selectedOptions).map(o=>o.value);
-  const newProj={name,emoji:document.getElementById('new-emoji').value.trim()||'📦',type:document.getElementById('new-type').value,grade:document.getElementById('new-grade').value,price:document.getElementById('new-price').value.trim(),invest:document.getElementById('new-invest').value.trim(),depts:depts.length?depts:['기획'],managers:{},schedule:STAGES.map(s=>({stage:s,plan:null,actual:null})),weekly:{},issues:{}};
-  setSyncing(true); await push(ref(db,'projects'),newProj); setSyncing(false);
-  closeModal(); ['new-name','new-emoji','new-price','new-invest'].forEach(id=>document.getElementById(id).value='');
-  btn.disabled=false; btn.textContent='추가'; showToast('신규 프로젝트가 추가되었습니다');
-};
+/* ── 신규 프로젝트 ── */
+function openModal(){ document.getElementById('add-modal').classList.add('open'); }
+function closeModal(){ document.getElementById('add-modal').classList.remove('open'); }
+function addProject(){
+  var name=document.getElementById('new-name').value.trim(); if(!name)return;
+  var btn=document.getElementById('add-proj-btn'); btn.disabled=true; btn.textContent='추가 중...';
+  var depts=Array.from(document.getElementById('new-depts').selectedOptions).map(function(o){return o.value;});
+  var newProj={
+    name:name, emoji:document.getElementById('new-emoji').value.trim()||'📦',
+    type:document.getElementById('new-type').value,
+    grade:document.getElementById('new-grade').value,
+    sku:document.getElementById('new-sku').value.trim(),
+    price:document.getElementById('new-price').value.trim(),
+    invest:document.getElementById('new-invest').value.trim(),
+    driveUrl:document.getElementById('new-drive').value.trim(),
+    depts:depts.length?depts:['기획'],
+    managers:{}, schedule:STAGES.map(function(s){return{stage:s,plan:null,actual:null};}),
+    weekly:{}, issues:{}
+  };
+  setSyncing(true);
+  db.ref('projects').push(newProj).then(function(){
+    setSyncing(false); closeModal();
+    ['new-name','new-emoji','new-sku','new-price','new-invest','new-drive'].forEach(function(id){document.getElementById(id).value='';});
+    btn.disabled=false; btn.textContent='추가'; showToast('신규 프로젝트가 추가되었습니다');
+  });
+}
 
-// ── 내비게이션 ──
-window.goBack=()=>{
-  document.querySelectorAll('.page,.detail-page').forEach(e=>e.classList.remove('active'));
-  const t=prevPage==='summary'?'summary':'projects';
+/* ── 내비게이션 ── */
+function goBack(){
+  document.querySelectorAll('.page,.detail-page').forEach(function(e){e.classList.remove('active');});
+  var t=prevPage==='summary'?'summary':'projects';
   document.getElementById('page-'+t).classList.add('active');
-  document.querySelectorAll('.nav-btn').forEach((b,i)=>b.classList.toggle('active',(t==='summary'&&i===0)||(t==='projects'&&i===1)));
-};
-window.showPage=name=>{
+  document.querySelectorAll('.nav-btn').forEach(function(b,i){b.classList.toggle('active',(t==='summary'&&i===0)||(t==='projects'&&i===1));});
+}
+function showPage(name){
   prevPage=name;
-  document.querySelectorAll('.page,.detail-page').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.page,.detail-page').forEach(function(e){e.classList.remove('active');});
   document.getElementById('page-'+name).classList.add('active');
-  document.querySelectorAll('.nav-btn').forEach((b,i)=>b.classList.toggle('active',(name==='summary'&&i===0)||(name==='projects'&&i===1)));
-};
-window.showDtab=name=>{
-  document.querySelectorAll('.dtab').forEach(b=>b.classList.remove('active'));
-  document.querySelectorAll('.dtab-panel').forEach(c=>c.classList.remove('active'));
-  const L={depts:'담당 부서',schedule:'일정 관리',weekly:'주간 보고',issues:'이슈'};
-  document.querySelectorAll('.dtab').forEach(b=>{if(b.textContent.trim()===L[name])b.classList.add('active');});
+  document.querySelectorAll('.nav-btn').forEach(function(b,i){b.classList.toggle('active',(name==='summary'&&i===0)||(name==='projects'&&i===1));});
+}
+function showDtab(name){
+  document.querySelectorAll('.dtab').forEach(function(b){b.classList.remove('active');});
+  document.querySelectorAll('.dtab-panel').forEach(function(c){c.classList.remove('active');});
+  var L={depts:'담당 부서',schedule:'일정 관리',weekly:'주간 보고',issues:'이슈'};
+  document.querySelectorAll('.dtab').forEach(function(b){if(b.textContent.trim()===L[name])b.classList.add('active');});
   document.getElementById('dtab-'+name).classList.add('active');
-};
+}
 
-// ── 초기화 ──
-const {weekStr}=getWeekInfo();
-document.getElementById('cur-week').textContent=weekStr;
+document.getElementById('cur-week').textContent = getWeekInfo().weekStr;
 </script>
 </body>
 </html>
